@@ -157,11 +157,12 @@ deletes today's design.
 | The advisories of 31 October | 6.12 | 31 October 2026 | `npm audit` 23 → 0, from three advisories, with three `overrides`: `@react-email/render` 2.2.0, `glob` 14 under `react-email`, and `minimatch` 11 everywhere. ESLint decides the same on every file and finds the same faults. One tag leaves every email's `<head>`, and nothing else moves |
 | The Shortlist count in memory | 5.49 | 2 November 2026 | The number beside Shortlist lives in the page's memory and nothing of it reaches the browser's storage, as the Cookie Policy for release says. It survives moving between pages; a reload or a new tab starts with no number until Matches, Explore or the Shortlist loads. The drafts in `docs/legal-review/` say the same. Runbook step 30's gate clears once this is merged and deployed |
 | Old invitations and sign-in records | 5.50 | 2 November 2026 | `scripts/purge-expired-records.ts` counts what the Privacy Policy for release says goes, and with `--apply` backs those rows up and deletes them. Nothing was deleted: the first run is runbook step 40a, and production held 26 expired sign-in records and no due invitations |
+| Next.js 16.4.6 | 6.13 | 4 December 2026 | `next` 16.4.3 → 16.4.6, nothing else: seven moderate advisories, all fixed by 16.4.5, none reaching a feature this site uses. Dependabot's 10 alerts → 3, all tooling, left to 6.14 |
 | The SEO and AI search plan | 7.3 | 6 November 2026 | #250. The January plan, deleted, became 7.9–7.12 in "The SEO order" in 7.3, from the live site: 220 of 1,815 sitemap URLs indexed, nothing below the guides linked, doubled titles. The owner allows every crawler, wants no `llms.txt`, and adds Bing (owner task 7). Nothing on the site changed |
 | Why Google turns down program pages | 7.13 | 6 November 2026 | Read-only. Of 718 program pages read and turned down, 176 had been shown in search and were taken out. Nothing on the page separates kept from turned down; the country does (Singapore keeps 72%, the UK 13%, Canada 10%). Google judged the old page, mostly the university's own catalogue text, and keeps the original where the university states its IB points. The owner chose a board for the program page (7.14). The 8 duplicates are most likely the sign-in page (7.10 step 7) |
 
 **All done tasks:** 5.1–5.28 (5.15 decided: no change for now; 5.25 but for its step 6,
-which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 6.1–6.10, 7.1, 7.3, 7.7, 7.8 and 7.13. Each section below records what
+which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 6.1–6.10, 6.12, 6.13, 7.1, 7.3, 7.7, 7.8 and 7.13. Each section below records what
 was done.
 
 ### 2. Can be done now — before release day and cleanup
@@ -176,6 +177,7 @@ October 2026; a new finding gets a row here.
 | Session | Tasks | Size | What it is |
 |---|---|---|---|
 | A Matches load that outlasts a save | 5.48 | small | A load already running when a save lands can store the old list after the clear, for up to 30 minutes. Rare, and from reading the code. Not a release step |
+| The tooling advisories of December | 6.14 | small | Raise the `minimatch` and `glob` overrides from 6.12 and refresh four tooling packages, so Dependabot and `npm audit` read 0. Lint, the `prisma` CLI and the email preview only; nothing that runs in a request |
 | "Open to all fields" in the account export | 5.51 | small | The student's download holds "open to all locations" but not its partner, so it leaves out one stated preference. Not a gate |
 
 The matching tasks 5.40–5.45 run in the order at the top of this section, not from here.
@@ -299,6 +301,8 @@ Phase 6 — dependency majors
 - [x] 6.10 Node 24 on all three machines (from 6.7) — 27 October 2026; the laptop waits for the owner
 - [ ] 6.11 `eslint-config-next` 16.4 and the React Compiler lint rules (from 6.8), after R.2
 - [x] 6.12 The advisories of 31 October (release runbook, step 7) — 31 October 2026
+- [x] 6.13 Next.js 16.4.3 → 16.4.6 — 4 December 2026
+- [ ] 6.14 The tooling advisories of December (from 6.13)
 
 Phase 7 — structural
 
@@ -344,7 +348,7 @@ documentation and has been correct every time it was consulted.
 
 | | |
 |---|---|
-| Vulnerabilities | **0** again since 6.12 (31 October 2026), which closed 23 from three new advisories. Before that, 12 had been published since 6.4 left 0: 6.8 closed `next`'s critical ones and `sharp`, 6.9 the other ten. Before that, session 3 closed all 4 high, session 4 closed `qs` with Stripe 22, session 5 closed the last moderate (`@humanfs/node`, via eslint) |
+| Vulnerabilities | Not 0 on 4 December 2026: 6.13 closed `next`'s seven; the rest are tooling only, for 6.14. 0 from 6.12 (31 October 2026), which closed 23 from three new advisories. Before that, 12 had been published since 6.4 left 0: 6.8 closed `next`'s critical ones and `sharp`, 6.9 the other ten. Before that, session 3 closed all 4 high, session 4 closed `qs` with Stripe 22, session 5 closed the last moderate (`@humanfs/node`, via eslint) |
 | Type check / lint / format | clean — 0 errors, 0 warnings |
 | CI | type-check, lint (`--max-warnings 0`), `prettier --check`, both test suites, and a production build against a throwaway Postgres |
 | Tests | Vitest 5 (`npm test`), the only suite since 7.1 Part 4 moved the matching algorithm's scripts into it (26 October 2026). Session 8 added tests to CI; before that CI ran none |
@@ -4308,6 +4312,65 @@ Next's bundler in `next dev`, on dummy service URLs, and matched the test's rend
 asks to install `@react-email/preview-server`, as in 6.9. `email export` stops at `inactivity-notice`, whose
 template needs its dates as props; that is the template, not `glob`. `eslint-config-next` 16.4 (6.11) wasn't
 tried with these overrides.
+
+### 6.13 — Next.js 16.4.3 → 16.4.6 — **done**
+
+**Outcome:** `next` on 16.4.6 and out of `npm audit`; Dependabot's alerts 1, 2 and 4–8 closed.
+
+**Why:** on 4 December 2026 Dependabot listed 10 open alerts: seven on `next` 16.4.3, all moderate and all
+fixed by 16.4.5 (GHSA-mfr8-8qww-v76h, -vc7v-qv4w-wrv8, -vvgp-ww4w-46vf, -rhh4-g77r-r9qj, -pc58-hwjq-p385,
+-7qx7-33qx-rqx2, -f3mh-rxg3-f5g2), and three on tooling, which are 6.14. Five of the seven are in `use cache` and
+Cache Components; the others need SVG allowed in image optimization, an Edge runtime route, or a self-hosted
+server. This site has no `cacheComponents`, no `'use cache'`, no Edge route, no `dangerouslyAllowSVG`, and runs
+on Vercel, so none was found to reach it. The patch is due either way.
+
+**Done 4 December 2026.** `npm install next@16.4.6`, nothing else (rule 1). The lockfile moved only `next`,
+`@next/env` and the eight `@next/swc-*` binaries; nothing joined the tree. `^16.4.6` alone would resolve to
+16.5.0, a minor, and `npm audit fix` takes it there along with `prisma` 7.10.1 and `sharp` 0.35.6: neither
+was used. `eslint-config-next` stays on 16.3.4 (6.11).
+
+- **16.4.4** reverts one Turbopack chunk optimisation, fixes two Turbopack CSS and CSP issues, and moves Next's
+  own JWT code to `fast-jwt`. Auth.js signs its own session tokens, so this one doesn't touch them.
+- **16.4.5** is the seven advisories and nothing else.
+- **16.4.6** compresses route handler responses that aren't already compressed. Nothing here sets
+  `Content-Encoding` or compresses by hand, and Vercel compresses at its edge.
+
+**Verified:** type-check, lint at `--max-warnings 0`, `prettier --check`, `npm run build` (Next.js 16.4.6,
+prerender read production once), and 3011 tests in 155 files. `npm audit`: `next` gone; the rest is 6.14.
+
+**Not checked:** the Vercel preview, which the pull request builds; look at `/`, Explore with university
+images, sign-in and one coordinator page there before merging, as in 6.8.
+
+---
+
+### 6.14 — The tooling advisories of December
+
+**Outcome:** Dependabot at 0 open alerts and `npm audit` at 0, or the owner accepts what is left.
+
+**Why:** found by 6.13. What is left after `next` is in tooling: lint, the `prisma` CLI and the email
+preview server. Nothing here runs in a request. Dependabot shows three of them so far (alerts 9, 10, 11);
+`npm audit` shows them all.
+
+| Package | Installed | Comes from | Patched | How |
+|---|---|---|---|---|
+| `minimatch` | 11.0.3 | 6.12's override, everywhere | 11.0.8 | Raise the override to `^11.0.10` |
+| `glob` | 14.0.3 | 6.12's override under `react-email` | 14.0.6 | Raise the override to `^14.0.7` |
+| `cross-spawn` | 7.0.6 | `eslint` and others | 7.1.2 | Lockfile only, inside the range |
+| `ws`, `engine.io`, `socket.io-adapter` | 8.21.3, 6.6.11, 2.5.8 | `react-email` → `socket.io` | 8.23.1, 6.6.13, 2.5.9 | Lockfile only, inside the range |
+| `effect` | 3.20.0 | `prisma` → `@prisma/config`, pinned exactly, also in 7.10.1 | 3.22.6 | An override under `@prisma/config`, same major; or leave it and say why |
+
+**Steps:** a branch from `origin/main`. Raise the two overrides, then `npm update` the four lockfile-only
+packages by name; not `npm audit fix`, which also moves `next` to 16.5.0, `prisma` and `sharp`. Decide `effect`
+from what `@prisma/config` does with it: it loads `prisma.config.ts`. `minimatch` 11.0.8 adds
+`@isaacs/nonrecursive-glob-match`, which has no install script.
+
+**Must not:** move `next`, `prisma` or `sharp`; turn on a lint rule that calls `minimatch()` directly (6.12).
+
+**Verify:** the usual checks and `npm test`. 6.12's lint proof on both versions: `calculateConfigForFile` and
+`isPathIgnored` on every tracked path, and the probe of deliberate faults, identical. `npx prisma migrate diff`
+and `npx prisma generate` still run (`migrate diff` only inspects). `npm audit` at 0.
+
+**Session size:** small.
 
 ---
 
