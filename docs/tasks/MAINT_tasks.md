@@ -193,7 +193,7 @@ published on release day (runbook steps 20 and 30).
 | After | Session | Tasks | Size | Why it waits |
 |---|---|---|---|---|
 | R.1 | Publish the legal pages | 7.4, step 5 and task C | owner, then small | The owner publishes the three documents, with 7.8's paragraph, in `/admin/legal-content` on release day, so the new words go live with the new design. 5.49 must be merged and deployed first (runbook step 30). Then task C: the templates and code fallbacks updated to the published text. Pull request #127 (three FAQ answers) also merges that day |
-| R.1 and 7.4 published | Returning students: ways back, social media | 7.5 Parts C and D | medium | Anything that emails or tracks changes the Privacy Policy, so it waits for the new one |
+| R.1 and 7.4 published | Returning students: ways back | 7.5 Part C | medium | Anything that emails or tracks changes the Privacy Policy, so it waits for the new one |
 | R.1 | Inactive accounts: the first round | 7.6 Part D's switch | owner | Once the Privacy Policy that sets the rule is published: turn `INACTIVE_ACCOUNTS_ENABLED` on, send the first notices over a few days under Resend's daily limit, and press Delete 30 days later |
 | R.2 | Version X's unused scoring | 5.41 | small | The last step in the matching order at the top of this section |
 | R.2 | Country page shells | 7.2, the rest | medium | One route for the 23 guides, once R.2 deletes the 23 `<Country>Content.tsx` files |
@@ -201,6 +201,8 @@ published on release day (runbook steps 20 and 30).
 | 7.14 | Structured data | 7.12 | small | After 7.14, one change at a time |
 | 7.10 + 2 weeks | "Official" in the guides' titles | 7.11 | tiny | The owner decides the word. Apart from 7.10, so a change in the guides' clicks has one cause |
 | Nothing | Titles of the other sign-in pages | 7.15 | tiny | Three pages under `/auth` show Home's title. Not a gate |
+| Nothing | A share image on every public page | 7.16 | small | Before the first post of 7.5 Part D: a link to For schools or a guide shows no picture today |
+| An account with a month of posts | The social accounts on the site | 7.17 | tiny | `sameAs` can go with 7.12; footer links need a board first |
 | R.2 | `eslint-config-next` 16.4 | 6.11 | small to medium | Its React Compiler rules find 19 errors in 14 client components, some of which R.2 deletes; fix what is left |
 
 **For the owner, now:** install Node 24 LTS on the laptop (6.10); then `node -v` prints 24 and `npm ci` has no `EBADENGINE`. 5.37's last steps: export the Security Advisor's list for a session to answer,
@@ -313,7 +315,7 @@ Phase 7 — structural
   (18 October 2026); the 23 page shells are left, for after R.2
 - [x] 7.3 Refresh the SEO and AI search plan, after the rebranding — 6 November 2026
 - [ ] 7.4 Review the legal pages, and every claim the public pages make, and bring them up to date
-- [ ] 7.5 Returning students and social media: measure where it stands, and plan how to bring students back and reach new ones — Parts A and B done 27 October 2026
+- [ ] 7.5 Returning students and social media: measure where it stands, and plan how to bring students back and reach new ones — Parts A and B done 27 October 2026; Part D's plan written 30 December 2026, for the owner to approve; Part C open
 - [ ] 7.6 Inactive accounts: mark them silent, warn them, then delete them
 - [x] 7.7 Close three gaps in the matching tests (from 7.1 Part 4) (26 October 2026)
 - [x] 7.8 Say in the Privacy Policy that matching is a calculation, not a decision (from 7.4 and 5.40) — 30 October 2026
@@ -324,6 +326,8 @@ Phase 7 — structural
 - [x] 7.13 Why Google reads program pages and leaves them out (from 7.3's exports) — 6 November 2026
 - [ ] 7.14 What a program page adds (from 7.13), after its board
 - [ ] 7.15 Titles of the other sign-in pages (from 7.10)
+- [ ] 7.16 A share image on every public page (from 7.5 Part D), before the first post
+- [ ] 7.17 The social accounts on the site (from 7.5 Part D), once there is an account with a month of posts
 
 Owner tasks — not AI work
 
@@ -5087,7 +5091,7 @@ plan.`) means the first open row here whose "Who" is a session.
 | 4 | Done, 30 December 2026 (#255) | Session | `Do MAINT 7.10.` | Titles and descriptions of Home, program, university and Explore pages; `keywords` removed; the sign-in page out of the index | |
 | 5 | Done, 30 December 2026 (owner) | You | Nothing to paste | Approved the board "D4.12 Guide · universities", every recommendation: each guide lists its country's universities | |
 | 6 | Done, 30 December 2026 (#256) | Session | `Do MAINT 7.9.` | Builds the board: every university and program is reachable by links | |
-| 7 | **Next** | Session, then you | `Do MAINT 7.5 Part D.`, then `Give every public page a share image.` | Links from other sites: schools and coordinators first. Runbook steps 52 and 52a | Now, beside the others |
+| 7 | **Next.** Plan written 30 December 2026 (7.5 Part D) | You, and a session | `Do MAINT 7.16.` It needs no approval | Links from other sites: schools and coordinators first. You approve the plan and do owner tasks 9 and 10; the session adds the share images. Runbook steps 52, 52a and 53 | Now, beside the others |
 | 8 | Open | Session | `/design D4.8 Program page · what it adds` | The change board for 7.14: what a program page says that the university's own page doesn't (`REBRANDING_tasks.md`, session 33) | Now |
 | 9 | Open | Session | `Do MAINT 7.14.` | Builds step 8's board | After step 8 |
 | 10 | Open | Session | `Do MAINT 7.12.` | Structured data says what the page says | After step 9 |
@@ -5675,6 +5679,154 @@ data is what pushed it over the free tier before (the hard rules on cost).
    - share images for the guides (some pages have none: `REBRANDING_tasks.md` build 4 notes).
 7. **Write the plan as tasks:** platforms in order, a monthly rhythm the owner can keep, the first
    month's posts as examples, and what would make the owner stop or switch platform.
+
+#### Part D — the plan — **written** (30 December 2026), ✋ for the owner to approve
+
+**In short:** ask schools for links first, and post on LinkedIn once a week. One post on r/IBO, if its moderators
+agree. Instagram only if the first 12 weeks go well. No ads, no new analytics, about two hours a week.
+
+**Why two jobs, not one.** "The SEO order" (7.3) needs links from other sites, and posts don't give them: Google
+[asks sites to mark](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links) links that
+their users post, and generally doesn't follow marked links. A link on a school's own page counts. So the school pages
+serve search, and LinkedIn serves coordinators.
+
+**✋ The owner decides**
+
+| # | Question | Recommended |
+|---|---|---|
+| 1 | The names of the accounts | Settle the naming question first (owner task 9). No account before that |
+| 2 | The order of platforms | School links and LinkedIn, then r/IBO, then perhaps Instagram |
+| 3 | Whose LinkedIn profile posts | The founder's, since the story on For schools is theirs. The IB Match Page repeats the posts |
+| 4 | How it is measured | With what exists: tagged Calendly links, LinkedIn's own figures, sign-ups by month, Search Console. No analytics tool |
+| 5 | The stop rules below | As written |
+
+**The platforms**
+
+| Platform | Who is there | Rules and cost | Decision |
+|---|---|---|---|
+| Schools' and associations' own pages | Counselling pages and handbooks with a list of useful sites; national associations of IB schools | Free. Rules below | **First** |
+| LinkedIn | Coordinators and university counsellors, mostly as people. No group for Diploma coordinators was found | A Page needs a personal profile behind it. Every study found gives profiles more reach than Pages; they disagree on how much, and on how much a link in a post costs | **First** |
+| Reddit, r/IBO | About 187,000 members, students | Its advertising policy asks for the moderators' approval by modmail first, for free tools too, and bans those who skip it. Only part of it could be read: read the whole page before writing | **One post, with approval** |
+| Instagram | School leavers: 86% use it in one [Australian survey](https://uac.edu.au/assets/documents/submissions/student-lifestyle-learning-report-2026.pdf), TikTok 60%, YouTube 54%. No figure for IB students was found | Free. Can reuse LinkedIn's picture cards | **After 12 weeks**, if the rhythm held |
+| TikTok, YouTube | As above | New video every week, which one person won't keep up | Not now |
+| Discord, r/IBO's server | About 54,000 members, students | Its rules show only after joining | Not now. Ask with r/IBO's approval |
+| Facebook, parents | No evidence found that parents choose the tool or pay | | No |
+| Ads | | TikTok and Google limit how under-18s are targeted; reported for Meta too | No |
+
+Laws that keep under-15s or under-16s off social media are in force or coming in several countries. IB Match is for 16
+and older, so they change nothing here, as long as nothing is aimed at younger students.
+
+**Rules for asking for a link**
+
+- **Never give anything for a link.** Google's
+  [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) count "exchanging goods or services
+  for links". Free access for early adopter schools must never depend on one. No paid directories, no "link to me and
+  I'll link to you".
+- **No cold emails, and no bulk messages.** Polish law (Electronic Communications Law, Article 398) asks for consent
+  before marketing by electronic message, to companies too, by every guide read; the statute itself was not read. Ask
+  people who already talk to IB Match, or who reply on LinkedIn.
+- **Offer the page that helps their students,** not Home: a guide, or `/ib-university-requirements`.
+- **Order:** the school already in the portal; coordinators who booked a call; people met on LinkedIn; then the
+  associations in countries with a guide (Poland, Germany, the Netherlands, Sweden), by asking how they choose what they
+  list.
+
+**The week, about two hours**
+
+| When | What |
+|---|---|
+| Once a week | One LinkedIn post. Tuesday to Thursday, in term |
+| Once a week | A useful reply on three posts by coordinators or counsellors. No link unless it answers the question |
+| Once a week | One request for a link, to one person |
+| Once a month | The numbers below, 30 minutes |
+
+Buffer's free plan holds 10 scheduled posts on each of 3 channels, so a month can be prepared in one sitting.
+
+**House rules for every post**
+
+- One fact, from a guide or a program page, with its source on that page. Open the page on the day: dates move.
+- Never a student's data, a screenshot of a real account, or a quote nobody gave. Demos use an invented student.
+- Only claims `app/public-claims.test.tsx` would let through on the site.
+- Never the IB's logo. Every profile says: "Independent. Not affiliated with or endorsed by the International
+  Baccalaureate."
+
+**The first four posts,** as examples. The dates suppose a start in the week of 18 January 2027; they come from the
+guides as of 30 December 2026.
+
+1. **Before results day (coordinators).**
+   > Three countries need something from the IB coordinator before results come out.
+   >
+   > Ireland: add the Central Applications Office (CAO) to the institutions that can see your students' results.
+   > Sweden: release results to the code "UHR", by 5 July 2027.
+   > Denmark: register the student with the IB's result service. The application itself is due 15 March, 12:00.
+   >
+   > Which other countries belong on this list?
+
+   Links: the three guides, in the first comment.
+2. **Ireland, before the CAO's 1 February deadline.**
+   > 42 IB points are worth about 577 CAO points in Ireland. Higher Level maths at grade 4 or above can add 25 more.
+   >
+   > The CAO doesn't take predicted grades: offers rest on final results. Applications close on 1 February at 17:00, Irish
+   > time. The points are from the table for 2026 entry.
+
+   Check that day whether the CAO has published the 2027 table.
+3. **Germany.**
+   > Germany turns your IB total into a German grade with one national formula: 1 + 3 × (42 − your points) ÷ 18.
+   >
+   > 42 points or more is a 1.0, the best grade. 37 is a 1.8. 24 is a 4.0. It isn't rounded: the second decimal is cut.
+4. **The portal (coordinators).** A 40-second screen recording with an invented student.
+   > What a coordinator sees in IB Match: each linked student's profile, their matches and the programs they saved.
+   >
+   > Any school can link up to 10 students for free. I'd like to hear what is missing: 30 minutes, link in the comments.
+
+   Link: the Calendly address below.
+
+**Later moments:** UCAS Extra opens (25 February), Denmark's deadline (15 March), the Dutch deadline (1 May), and results
+in early July (confirm the day on the IB's own page).
+
+**The message to r/IBO's moderators**
+> Hi, I'm one of the two people behind IB Match, a site that shows IB students which university programs their subjects and
+> grades meet. It's free for students. I've read your advertising policy and would like to ask before posting: may I make
+> one post that says what it is, says I made it, and asks for criticism? I'm happy to change or drop it.
+
+**The request to a school**
+> Your university counselling page lists sites for students. Would our country guides be useful there? They explain how each
+> country reads the IB Diploma, with the official source for every rule: https://www.ibmatch.com/ib-university-requirements.
+> If something is wrong or missing, I'd like to know that too.
+
+**How it is measured**
+
+| What | Where | Today |
+|---|---|---|
+| Sites that link here | Search Console → Links; Bing → Backlinks | None in Bing, 6 November 2026 |
+| Calls booked from LinkedIn | Calendly's Tracking IDs filter. The link: `https://calendly.com/ibmatch/feedback-call-with-ib-coordinator?utm_source=linkedin&utm_campaign=2027-01` | Count the last three months before the first post |
+| Reach and clicks | LinkedIn's own figures per post | None |
+| New students by month | Counted as in Part A's table | 33 in September 2026, the most in any month to October |
+| Searches for "ib match" | Search Console | 28 clicks from 92 impressions, 29 September to 28 December |
+
+- **Links to the site carry no UTM tags,** because nothing on the site reads them. Part B's date counts returns, not where
+  a visitor came from. So a sign-up can't be traced to a post, only seen as a better month.
+- **Vercel Web Analytics would show it,** but UTM reports need an add-on at $10 a month, on top of $0.03 per 1,000
+  events. It would also change the Privacy Policy, the Cookie Policy and the banner. Not worth it for four posts a month.
+
+**When to stop or switch,** 12 weeks after the first post. The numbers are a judgement, since there is nothing to compare
+with:
+
+- **Fewer than three sites link here:** stop asking for links in this form, and ask the ones who said no why.
+- **No call booked and no coordinator in conversation on LinkedIn:** stop the weekly post. The Page stays.
+- **Three weeks missed in a row, at any time:** drop the posts and keep only the link requests, which matter more.
+- **The rhythm held:** try Instagram for 12 weeks with the same cards.
+- **r/IBO says no, or removes the post:** don't ask again.
+
+**Associations and conferences: not yet.** International ACAC takes individuals at $61 a year with a reference from a
+member; its conference (13–15 July 2027, Hamilton, Canada) is for members, and its Edinburgh event in April is full. ISCA
+is open to anyone at $140, and meets in Bangkok on 10–13 March. Consider International ACAC after the 12 weeks, once a
+member would give the reference.
+
+**What the site changes:** 7.16 (share images, before the first post) and 7.17 (`sameAs`, and perhaps the footer). The
+owner's part is owner tasks 9 and 10.
+
+**Not confirmed:** `ibo.org` and Reddit refuse scripts, so their rules came from a search index and in part. The figures for
+r/IBO and its Discord are from public listings.
 
 **Must not:** send any email, post, create accounts, add tracking, or change code, schema or
 settings. Read production with aggregates only, never whole tables. This task researches and plans;
@@ -6480,6 +6632,65 @@ a second page in search with Home's title. `app/robots.ts` already keeps crawler
 
 ---
 
+### 7.16 — A share image on every public page
+
+**Outcome:** A link to any public page shows a picture on LinkedIn, Reddit, WhatsApp and everywhere else.
+
+**Why (7.5 Part D; runbook step 52a):** 31 of the 34 public pages in the sitemap have no `og:image`, counted on the live
+site on 30 December 2026: Home, For schools, the requirements hub and all 23 guides among them. Each sets its own
+`openGraph` without `images`, which replaces the root layout's. The Terms, the Privacy Policy and the Cookie Policy have
+one, and so did all 22 program and university pages sampled.
+
+**When:** before the first post of 7.5 Part D. Nothing else gates it.
+
+**Steps:**
+
+1. One helper in `lib/brand/metadata.ts` gives the `openGraph.images` entry: `brand.ogImage`, its size and an alt text.
+   The root layout uses it too.
+2. Add it to every page that sets its own `openGraph` without `images`. A plain value: no page becomes dynamic, and no
+   `metadata` export becomes a function.
+3. A program or university without an image of its own (`images: undefined`) falls back to it.
+4. A test that every public page in `app/sitemap.ts` has an `og:image`, so a new page can't miss it.
+
+One image for every page. A picture for each country would need a board first (D1.5).
+
+**Must not:** change a title, a description, a URL, robots rules or structured data. Add a read.
+
+**Verify:** `npm test`. On the preview, `curl -s <page> | grep -c 'property="og:image"'` gives 1 on Home, For schools, the
+hub, two guides, a program and a university. After deploy, LinkedIn's Post Inspector shows the picture for For schools.
+
+**Load:** none.
+
+**Session size:** Small.
+
+---
+
+### 7.17 — The social accounts on the site
+
+**Outcome:** The structured data names IB Match's accounts, so search engines connect them to the site.
+
+**Why (7.5 Part D):** `sameAs` in the Organization JSON-LD (`app/layout.tsx`) is empty.
+
+**When:** once an account exists and has a month of posts. `sameAs` can go in 7.12's session, which edits structured data
+anyway.
+
+**Steps:**
+
+1. The account addresses in one place, `lib/brand/config.ts`, and `sameAs` reads them. IB Match's own accounts only, never
+   a person's profile.
+2. ✋ **The owner decides** on links in the footer, 12 weeks after the first post. Recommended: only for an account still
+   active then. They change D2.13, so a change board comes first (`REBRANDING_tasks.md`, Step 2).
+
+**Must not:** add a platform's script, widget or share button: each one tracks visitors.
+
+**Verify:** the Schema Markup Validator shows the addresses on Home. `npm test`.
+
+**Load:** none.
+
+**Session size:** Tiny. The footer is its own session, after its board.
+
+---
+
 ## Deliberately not doing
 
 Recorded so nobody re-opens them without new information.
@@ -6545,3 +6756,8 @@ Not AI work, but they gate real value.
    Two weeks later (about 20 November 2026), Search Console's Pages report for the 10 guides, and Bing's
    Site Explorer count. With it, export Search Console's list for **"Duplicate without user-selected
    canonical"** into `../match-private/seo-2026-11/` (7.13, step 5): 7.10 checks it is the sign-in page.
+9. **Settle the naming question, before any social account exists** (7.5 Part D, decision 1). The session of 30 December
+   2026 gave it to the owner directly.
+10. **Links and LinkedIn, once 7.5 Part D is approved and 7.16 is live** (runbook step 53). About two hours a week for 12
+    weeks, from "The week" in 7.5 Part D. Before the first post, note how many Calendly calls were booked in the last three
+    months.
