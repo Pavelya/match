@@ -97,6 +97,9 @@ jobs:
       GOOGLE_CLIENT_SECRET: ci-placeholder
       UPSTASH_REDIS_REST_URL: https://ci-placeholder.upstash.io
       UPSTASH_REDIS_REST_TOKEN: ci-placeholder
+      # As production since release day. Without it the build makes today's design, and the country
+      # guides' read of their universities (MAINT 7.9) never runs here. Goes with the switch (R.2).
+      NEW_UI_FOR_EVERYONE: 'true'
 
     steps:
       # The runner's own PostgreSQL, installed on GitHub's Ubuntu images and stopped by default.
