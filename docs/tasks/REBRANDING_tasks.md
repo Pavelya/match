@@ -1547,7 +1547,7 @@ Departures and hand-offs:
   Explore's 20 rows, Matches' cards and today's cards, for every visitor. It would also stream the
   page, so a missing program would answer 200 with `noindex` instead of 404. (Corrected 30 December
   2026: a link on screen is prefetched without one too, for the page's metadata, which reads the
-  database: `MAINT_tasks.md` 5.52.) Moving between pages
+  database. These links say `prefetch={false}` since: `MAINT_tasks.md` 5.52.) Moving between pages
   keeps the previous page until the next arrives, as today; D2.8's program skeleton stays unused.
 - **The university page doesn't know whether a student has grades**, so signed in it always says
   "See which ones you qualify for": telling them apart needs a profile read the page doesn't make.

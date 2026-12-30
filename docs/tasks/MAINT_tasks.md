@@ -163,9 +163,10 @@ that touches the release, and for that order it overrides groups 2 and 3 below.
 | Titles and descriptions | 7.10 | 30 December 2026 | #255. No page says "IB Match" twice, no program title cuts a word or shows a university by its initials (1,163 of 1,676 titles change), a description names the entry year its requirements were checked for, and Home's title starts with the name. `keywords` is gone from 33 files; the sign-in page is `noindex` and out of the sitemap; Privacy, Terms and Cookies have a canonical. The same day the December report moved 7.9 ahead of 7.14 ("The SEO order" in 7.3). Found 7.15 |
 | Links to every university and program | 7.9 | 30 December 2026 | #256. Each country guide lists its country's universities, each row a link to its page, so a crawler reaches all 104 from the 23 guides, and every program from there. Read when a guide is built, then once a week: 23 small reads. The rows don't prefetch, or each one on screen would run four queries. Found 5.52 |
 | The advisories of late December | 6.15 | 30 December 2026 | `npm audit` 13 → 0, for Dependabot's 11 alerts on six packages: `vite` 8.3.7, `mysql2` 3.25.0, `minimatch` 11.0.25, `postcss-selector-parser` 6.1.6, `semver` 7.8.6 and 6.3.2, and a new override moving `domutils` to 4.1.2 under `htmlparser2`. Nothing they fix was reachable on the site. ESLint's decisions, every email and the compiled CSS are byte-identical |
+| Links that read the database before anyone opened them | 5.52 | 30 December 2026 | #259. The 14 links to a program or a university that still prefetched no longer do, and a test fails for a new one that would. Scrolled to the end, Explore ran 120 queries for pages nobody opened, Matches 90 and Toronto's page 240; now none. A click costs and takes what it did. About 3 KB a link, so it matters as visits grow |
 
 **All done tasks:** 5.1–5.28 (5.15 decided: no change for now; 5.25 but for its step 6,
-which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 6.1–6.10, 6.12–6.15, 7.1, 7.3, 7.7–7.10 and 7.13. Each section below records what
+which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 5.52, 6.1–6.10, 6.12–6.15, 7.1, 7.3, 7.7–7.10 and 7.13. Each section below records what
 was done.
 
 ### 2. Can be done now — before release day and cleanup
@@ -181,7 +182,6 @@ October 2026; a new finding gets a row here.
 |---|---|---|---|
 | A Matches load that outlasts a save | 5.48 | small | A load already running when a save lands can store the old list after the clear, for up to 30 minutes. Rare, and from reading the code. Not a release step |
 | "Open to all fields" in the account export | 5.51 | small | The student's download holds "open to all locations" but not its partner, so it leaves out one stated preference. Not a gate |
-| Links that read the database before anyone opens them | 5.52 | small | A program or university link on screen runs four to six queries for a page nobody opened. Measured on a university page; Explore, Matches and the Shortlist link the same way. It is Supabase egress |
 
 The matching tasks 5.40–5.45 run in the order at the top of this section, not from here.
 
@@ -289,7 +289,7 @@ Phase 5 — quick wins
 - [x] 5.49 Keep the Shortlist count in memory, not in the browser's storage (from the legal text for release); gates runbook step 30 — 2 November 2026
 - [x] 5.50 Delete old invitations and sign-in records every three months (from the legal text for release) — 2 November 2026; the routine stays with the owner
 - [ ] 5.51 Add "open to all fields" to the student's account export (from the check of the release text)
-- [ ] 5.52 Stop links from reading the database before anyone opens them (from 7.9)
+- [x] 5.52 Stop links from reading the database before anyone opens them (from 7.9) — 30 December 2026
 
 Phase 6 — dependency majors
 
@@ -3708,7 +3708,7 @@ includes preferences. `app/api/students/account/export/route.ts` selects and ret
 
 ---
 
-### 5.52 — Stop links from reading the database before anyone opens them
+### 5.52 — Stop links from reading the database before anyone opens them — **done**
 
 **Outcome:** A program or university link on screen costs no database query until someone opens it.
 
@@ -3738,6 +3738,37 @@ query; read production to measure.
 **Load:** fewer reads. Not a release step.
 
 **Session size:** Small.
+
+**Done 30 December 2026 (#259).**
+
+Measured on a production build with a local database holding the live catalogue's 104 universities and 1,676
+programs: the queries one visit runs on a 1280 × 900 screen. A phone's counts, scrolled to the end, are the same.
+
+| Page | The page itself | Before, on load | Before, scrolled to the end | Now |
+|---|---|---|---|---|
+| Explore, signed out | 0 | 48 | 120 | 0 |
+| Explore, signed in | 6 | 57 | 129 | 9 |
+| Matches, 15 cards | 9 | 33 | 99 | 9 |
+| Shortlist, 8 programs | 15 | 63 | 63 | 15 |
+| Program page | 6 | 10 | 10 | 6 |
+| University page, Toronto's 40 programs | 4 | 10 | 244 | 4 |
+| Coordinator's page for a student, 3 matches | 18 | 30 | 36 | 18 |
+
+- **What it cost in bytes:** about 3 KB for a program's metadata, and 10 KB for the one university measured, whose
+  metadata reads its whole program list. A scrolled Explore visit moved 63 KB and Toronto's page 123 KB, so 5 GB is
+  about 79,000 of the first or 41,000 of the second. At today's traffic (226 clicks from search in three months)
+  that is a small part of the egress; it would have grown with every visitor.
+- **What changed:** `prefetch={false}` on the 14 links that lacked it: on the five pages step 1 names, the
+  coordinator's pages and the old design's cards. In the trail above a program only the university has it: Explore and the guides prefetch as
+  before.
+- **What holds it:** `app/link-prefetch.test.ts` reads the source for every link to either route, also one whose
+  address is put in a variable first, and names the file and line of any that would prefetch. With all 15 opt-outs
+  taken out, the guides' among them, it named all 15.
+- **A click loses nothing,** measured with 200 ms added to each request: one request for the page, before and after,
+  and the same time to its heading within 5 ms. On Explore and Matches the pressed look still holds until the
+  page arrives.
+- **Left as it is:** signed in, Explore's links into the student's area run three small queries, 0.4 KB in all, for
+  the policy notice.
 
 ---
 

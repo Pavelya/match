@@ -84,6 +84,7 @@ export function ResultRow({
           <Link
             id={`explore-${row.id}`}
             href={`/programs/${row.id}`}
+            prefetch={false}
             data-stretched-link=""
             className="rounded-chip text-foreground underline-offset-3 hover:underline"
           >

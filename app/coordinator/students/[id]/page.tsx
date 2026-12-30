@@ -480,6 +480,7 @@ export default async function StudentDetailPage({ params }: PageProps) {
                       <Link
                         key={match.programId}
                         href={`/programs/${match.programId}`}
+                        prefetch={false}
                         className="flex items-center gap-3 py-3 first:pt-0 last:pb-0 hover:bg-muted/50 -mx-2 px-2 rounded-lg transition-colors"
                       >
                         {match.program.university.image ? (

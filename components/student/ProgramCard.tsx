@@ -519,6 +519,7 @@ export function ProgramCard({
                 {program.universityId || program.university.id ? (
                   <Link
                     href={`/universities/${program.universityId || program.university.id}`}
+                    prefetch={false}
                     className="text-muted-foreground hover:text-primary hover:underline transition-colors"
                   >
                     {program.university.name}
@@ -898,7 +899,7 @@ export function ProgramCard({
                 {/* Title Row with Save */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
-                    <Link href={programDetailUrl} className="hover:underline">
+                    <Link href={programDetailUrl} prefetch={false} className="hover:underline">
                       <h3 className="text-lg sm:text-xl font-bold text-foreground leading-tight">
                         {program.name}
                       </h3>
@@ -907,6 +908,7 @@ export function ProgramCard({
                       {program.universityId || program.university.id ? (
                         <Link
                           href={`/universities/${program.universityId || program.university.id}`}
+                          prefetch={false}
                           className="hover:text-primary hover:underline transition-colors"
                           onClick={(e) => e.stopPropagation()}
                         >
@@ -976,7 +978,7 @@ export function ProgramCard({
               {/* View Details CTA */}
               <div className="mt-3 sm:mt-0">
                 <Button asChild className="gap-2">
-                  <Link href={programDetailUrl}>
+                  <Link href={programDetailUrl} prefetch={false}>
                     View Program Details
                     <ArrowRight className="h-4 w-4" />
                   </Link>

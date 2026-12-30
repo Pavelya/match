@@ -157,6 +157,7 @@ export async function NewProgramPage({
           <p className="text-body text-muted-foreground md:text-body-l">
             <Link
               href={`/universities/${university.id}`}
+              prefetch={false}
               className="rounded-chip font-medium text-foreground underline underline-offset-3 pressed:text-brand-ink pressed:underline"
             >
               {university.name}
@@ -255,6 +256,7 @@ export async function NewProgramPage({
             </h2>
             <CardLink
               href={`/universities/${university.id}`}
+              prefetch={false}
               className="grid max-w-160 grid-cols-[48px_minmax(0,1fr)_20px] items-center gap-x-3.5 px-4 py-3.5 md:grid-cols-[56px_minmax(0,1fr)_20px] md:gap-x-4 md:px-5 md:py-4"
             >
               {image ? (

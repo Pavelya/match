@@ -132,6 +132,7 @@ export function WhyThisMatch({ id, programId, programName, why, className }: Why
 
       <Link
         href={`/programs/${programId}`}
+        prefetch={false}
         className="inline-flex min-h-11 items-center justify-self-start text-[0.875rem]/5 font-semibold text-primary underline-offset-3 hover:underline pressed:text-brand-ink pressed:underline md:col-span-2 md:min-h-0"
       >
         Open the program page

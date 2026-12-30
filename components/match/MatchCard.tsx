@@ -51,6 +51,7 @@ export function MatchCard({ match, saved, saving, onToggleSave }: MatchCardProps
             <Link
               id={`match-${match.id}`}
               href={`/programs/${match.id}`}
+              prefetch={false}
               data-stretched-link=""
               className="rounded-chip text-foreground underline-offset-3 hover:underline"
             >
