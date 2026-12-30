@@ -27,16 +27,6 @@ export const metadata: Metadata = {
   title: 'Study in Portugal with IB Diploma | Guide (2027)',
   description:
     'Official guide for IB students applying to Portuguese universities. DGE equivalency, Concurso Especial admission, entrance exams, and language requirements (2027).',
-  keywords: [
-    'study in portugal with ib diploma',
-    'ib diploma portugal university admission',
-    'portugal ib recognition',
-    'ib diploma portuguese university requirements',
-    'portugal concurso especial ib students',
-    'ib students portugal admission',
-    'dge equivalency ib diploma portugal',
-    'portugal ib grade conversion'
-  ],
   openGraph: {
     title: 'Study in Portugal with IB Diploma | Guide (2027)',
     description:

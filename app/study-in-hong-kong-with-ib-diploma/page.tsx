@@ -29,16 +29,6 @@ export const metadata: Metadata = {
   title: 'Study in Hong Kong with IB Diploma | Guide (2027)',
   description:
     'Official guide for IB students applying to Hong Kong universities. Non-JUPAS admission, IB recognition, English requirements, and application process (2027).',
-  keywords: [
-    'study in hong kong with ib diploma',
-    'ib diploma hong kong university admission',
-    'hong kong ib recognition',
-    'non-jupas ib diploma',
-    'hong kong university entrance ib students',
-    'ib students hong kong requirements',
-    'hong kong ib score requirements',
-    'hku hkust cuhk ib admission'
-  ],
   openGraph: {
     title: 'Study in Hong Kong with IB Diploma | Guide (2027)',
     description:

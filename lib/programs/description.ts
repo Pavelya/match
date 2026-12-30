@@ -57,3 +57,15 @@ export function splitDescription(description: string): {
     competitive: competitive ? competitive.charAt(0).toUpperCase() + competitive.slice(1) : null
   }
 }
+
+/**
+ * Text for a page's meta description: at most `max` characters, ending at a word with an ellipsis
+ * when it doesn't fit (MAINT 7.10). Only a single word longer than `max` is cut.
+ */
+export function cutAtWord(text: string, max: number): string {
+  if (text.length <= max) return text
+  // One character is the ellipsis; a space right after the last kept word is still a clean cut
+  const lastSpace = text.lastIndexOf(' ', max - 1)
+  const kept = lastSpace > 0 ? text.slice(0, lastSpace) : text.slice(0, max - 1)
+  return `${kept.replace(/[\s,;:/(–—-]+$/, '')}…`
+}

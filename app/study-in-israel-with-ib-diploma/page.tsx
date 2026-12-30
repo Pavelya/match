@@ -28,15 +28,6 @@ export const metadata: Metadata = {
   title: 'Study in Israel with IB Diploma | Guide (2027)',
   description:
     'Official guide for IB students applying to Israeli universities. Recognition, Psychometric Test (PET), Hebrew requirements, and application process (2027).',
-  keywords: [
-    'study in israel with ib diploma',
-    'ib diploma israel university admission',
-    'israel ib recognition',
-    'ib diploma bagrut equivalence',
-    'israeli university entrance ib diploma',
-    'psychometric test ib students israel',
-    'israel ib grade requirements'
-  ],
   openGraph: {
     title: 'Study in Israel with IB Diploma | Guide (2027)',
     description:

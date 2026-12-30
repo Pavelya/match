@@ -21,18 +21,10 @@ export const revalidate = 3600
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ibmatch.com'
 
 export const metadata: Metadata = {
-  title: 'How It Works - The Technology Behind IB Match',
+  // Names the site itself, so without the root layout's " | IB Match"
+  title: { absolute: 'How It Works - The Technology Behind IB Match' },
   description:
     'Discover how IB Match matches you with university programs. Learn about our Algolia-powered search, three-factor scoring algorithm, and why we chose math over AI.',
-  keywords: [
-    'IB Match algorithm',
-    'university matching technology',
-    'IB program matching',
-    'how IB Match works',
-    'IB student university search',
-    'program compatibility scoring',
-    'IB points matching'
-  ],
   openGraph: {
     title: 'How It Works | IB Match',
     description:

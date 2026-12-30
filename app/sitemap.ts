@@ -2,7 +2,7 @@
  * Dynamic Sitemap Generator
  *
  * Generates a sitemap.xml including:
- * - Static pages (home, search, signin)
+ * - Static pages (home, search), but not the sign-in page, which is noindex
  * - Dynamic program detail pages from database
  * - University pages that list at least one program
  *
@@ -120,11 +120,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/contact`,
       changeFrequency: 'monthly',
       priority: 0.5
-    },
-    {
-      url: `${baseUrl}/auth/signin`,
-      changeFrequency: 'monthly',
-      priority: 0.3
     },
     ...programUrls,
     ...universityUrls

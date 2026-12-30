@@ -25,16 +25,6 @@ export const metadata: Metadata = {
   title: 'Study in Germany with IB Diploma | Official Anabin & uni-assist Guide (2027)',
   description:
     'Official guide for IB students studying in Germany. IB recognition via Anabin, uni-assist applications, subject rules, and language requirements.',
-  keywords: [
-    'study in germany with ib diploma',
-    'ib diploma germany university admission',
-    'anabin ib diploma recognition',
-    'uni-assist ib application',
-    'ib germany subject requirements',
-    'ib diploma hochschulzugang',
-    'ib diploma germany 2027',
-    'studienkolleg ib students'
-  ],
   openGraph: {
     title: 'Study in Germany with IB Diploma | Official Anabin & uni-assist Guide (2027)',
     description:

@@ -22,6 +22,7 @@ import { serializeJsonLd } from '@/lib/utils'
 import { calculateMatch } from '@/lib/matching'
 import { transformStudent, transformProgram } from '@/lib/matching/transformers'
 import type { MatchResult } from '@/lib/matching/types'
+import { cutAtWord } from '@/lib/programs/description'
 import { requirementsCheck } from '@/lib/programs/entry-year'
 import {
   describeRequirement,
@@ -52,68 +53,32 @@ export async function generateMetadata({ params }: PageProps) {
     }
   }
 
-  // SEO-optimized title with IB-specific keywords (Task 1.1)
-  // Format: "IB Requirements: [Program] at [University] | [Points] Points"
-  // Respects 60-char limit for optimal SEO performance
+  // The university's full name, never a stored short form a reader may not know ("AAU" is the
+  // University of Klagenfurt), and no word cut: a title past 60 characters is left whole for the
+  // search engine to shorten. The root layout adds " | IB Match" (MAINT 7.10).
   const generateSEOTitle = () => {
-    const programName = program.name
-    const universityName = program.university.name
-    const ibPoints = program.minIBPoints
+    const where = `${program.name} at ${program.university.name}`
+    if (!program.minIBPoints) return where
 
-    // Target format: "IB Requirements: [Program] at [Uni] | [X] Points"
-    if (ibPoints) {
-      const baseTitle = `IB Requirements: ${programName} at ${universityName} | ${ibPoints} Points`
-
-      // If under 60 chars, use full title
-      if (baseTitle.length <= 60) {
-        return baseTitle
-      }
-
-      // Truncate program/university names to fit critical keywords
-      // Priority: "IB Requirements" + program name + university + points
-      const shortened = `IB: ${programName} at ${universityName} | ${ibPoints}pts`
-      if (shortened.length <= 60) {
-        return shortened
-      }
-
-      // Further truncation: use university abbreviation if available
-      const abbrev = program.university.abbreviatedName || universityName
-      const compact = `IB: ${programName} at ${abbrev} | ${ibPoints}pts`
-      if (compact.length <= 60) {
-        return compact
-      }
-
-      // Last resort: truncate program name
-      const maxProgramLength = 60 - `IB:  at ${abbrev} | ${ibPoints}pts`.length
-      const truncatedProgram = programName.slice(0, maxProgramLength)
-      return `IB: ${truncatedProgram} at ${abbrev} | ${ibPoints}pts`
-    }
-
-    // Fallback for programs without IB points requirement
-    const fallbackTitle = `${programName} at ${universityName} | IB Match`
-    if (fallbackTitle.length <= 60) {
-      return fallbackTitle
-    }
-
-    // Truncate to fit
-    const abbrev = program.university.abbreviatedName || universityName
-    const shortFallback = `${programName} at ${abbrev}`
-    return shortFallback.length <= 60 ? shortFallback : shortFallback.slice(0, 57) + '...'
+    const full = `IB Requirements: ${where} | ${program.minIBPoints} Points`
+    return full.length <= 60 ? full : `IB: ${where} | ${program.minIBPoints}pts`
   }
 
   const title = generateSEOTitle()
 
   // SEO-optimized meta description with IB requirements (Task 1.2)
   // Format: "Explore IB admission requirements for [Program] at [University].
-  //          Minimum [X] IB points, [HL/SL subjects]. See how you stand against each requirement for 2026/27."
+  //          Minimum [X] IB points, [HL/SL subjects]. See how you stand against each requirement for 2027 entry."
   // Respects 160-char limit for optimal SEO performance. Each ending is no longer than the words
   // it replaced (MAINT 5.47), so no program lost its subjects to a shorter fallback.
+  // The year is the intake the requirements were checked for, not today's, and a program never
+  // checked names none (MAINT 7.10).
   const generateSEODescription = () => {
     const programName = program.name
     const universityName = program.university.name
     const ibPoints = program.minIBPoints
-    const currentYear = new Date().getFullYear()
-    const academicCycle = `${currentYear}/${(currentYear + 1) % 100}` // e.g., "2026/27"
+    const entryYear = program.requirementsEntryYear
+    const forEntry = entryYear ? ` for ${entryYear} entry` : ''
 
     // Build subject requirements string (max 2-3 key subjects for brevity). Each OR group
     // lists its options with their own levels and grades: "English B HL 4 or SL 5". When that
@@ -131,17 +96,17 @@ export async function generateMetadata({ params }: PageProps) {
     // Build description with progressive fallbacks for length
     if (ibPoints) {
       // Full format with all details
-      const fullDesc = `Explore IB admission requirements for ${programName} at ${universityName}. Minimum ${ibPoints} IB points${subjectText}. See how you stand against each requirement for ${academicCycle}.`
+      const fullDesc = `Explore IB admission requirements for ${programName} at ${universityName}. Minimum ${ibPoints} IB points${subjectText}. See how you stand against each requirement${forEntry}.`
 
       if (fullDesc.length <= 160) {
         return fullDesc
       }
 
-      // Shortened format: remove cycle year
-      const withoutCycle = `Explore IB admission requirements for ${programName} at ${universityName}. Minimum ${ibPoints} IB points${subjectText}. See how you stand on each.`
+      // Shortened format: remove the entry year
+      const withoutYear = `Explore IB admission requirements for ${programName} at ${universityName}. Minimum ${ibPoints} IB points${subjectText}. See how you stand on each.`
 
-      if (withoutCycle.length <= 160) {
-        return withoutCycle
+      if (withoutYear.length <= 160) {
+        return withoutYear
       }
 
       // More concise: simplify intro
@@ -152,101 +117,29 @@ export async function generateMetadata({ params }: PageProps) {
       }
 
       // Remove subjects if still too long
-      const withoutSubjects = `IB requirements for ${programName} at ${universityName}: minimum ${ibPoints} IB points. Check if you match based on ${academicCycle} admission data.`
+      const withoutSubjects = `IB requirements for ${programName} at ${universityName}: minimum ${ibPoints} IB points. Check if you match based on ${entryYear ? `${entryYear}-entry ` : ''}admission data.`
 
       if (withoutSubjects.length <= 160) {
         return withoutSubjects
       }
 
       // Ultra-concise fallback
-      const minimal = `${programName} at ${universityName} requires ${ibPoints} IB points. See how you stand for ${academicCycle}.`
+      const minimal = `${programName} at ${universityName} requires ${ibPoints} IB points. See how you stand${forEntry}.`
 
       if (minimal.length <= 160) {
         return minimal
       }
 
-      // Last resort: truncate program name
-      const maxProgramLength =
-        160 -
-        ` at ${universityName} requires ${ibPoints} IB points. See match for ${academicCycle}.`
-          .length
-      const truncatedProgram = programName.slice(0, maxProgramLength)
-      return `${truncatedProgram} at ${universityName} requires ${ibPoints} IB points. See match for ${academicCycle}.`
+      // Last resort: shorten the program name, at a word
+      const ending = ` at ${universityName} requires ${ibPoints} IB points. See match${forEntry}.`
+      return `${cutAtWord(programName, 160 - ending.length)}${ending}`
     }
 
     // Fallback for programs without IB points: use original description (cleaned)
-    const cleanDesc = program.description.replace(/\s+/g, ' ').trim()
-    if (cleanDesc.length <= 160) {
-      return cleanDesc
-    }
-
-    // Truncate and add ellipsis
-    return cleanDesc.slice(0, 157) + '...'
+    return cutAtWord(program.description.replace(/\s+/g, ' ').trim(), 160)
   }
 
   const description = generateSEODescription()
-
-  // SEO-optimized keywords array with IB-specific combinations (Task 1.3)
-  // Helps search engines understand content relevance for niche queries
-  const generateSEOKeywords = (): string[] => {
-    const keywords: string[] = []
-    const programName = program.name
-    const universityName = program.university.name
-    const universityAbbrev = program.university.abbreviatedName || universityName
-    const ibPoints = program.minIBPoints
-    const fieldName = program.fieldOfStudy?.name
-    const countryName = program.university.country?.name
-
-    // Core program + IB keywords
-    keywords.push(`${programName} IB requirements`)
-    keywords.push(`${universityName} IB admission`)
-    keywords.push(`${universityAbbrev} ${programName}`)
-
-    // IB points + field combinations
-    if (ibPoints && fieldName) {
-      keywords.push(`IB ${ibPoints} points ${fieldName}`)
-      keywords.push(`${fieldName} IB ${ibPoints}`)
-    }
-
-    // IB points + university
-    if (ibPoints) {
-      keywords.push(`${universityAbbrev} IB ${ibPoints} points`)
-      keywords.push(`IB ${ibPoints} ${programName}`)
-    }
-
-    // Country + IB combinations
-    if (countryName) {
-      keywords.push(`${countryName} university IB diploma`)
-      keywords.push(`IB programs ${countryName}`)
-      keywords.push(`${countryName} ${fieldName || programName} IB`)
-    }
-
-    // Course-specific keywords (limit to 5 most important)
-    if (program.courseRequirements && program.courseRequirements.length > 0) {
-      const processedGroups = new Set<string>()
-      let courseKeywordCount = 0
-
-      for (const req of program.courseRequirements) {
-        // Skip OR-group duplicates
-        if (req.orGroupId && processedGroups.has(req.orGroupId)) continue
-        if (req.orGroupId) processedGroups.add(req.orGroupId)
-
-        // Add course requirement keyword
-        keywords.push(`IB ${req.ibCourse.code} ${req.requiredLevel}`)
-
-        courseKeywordCount++
-        if (courseKeywordCount >= 5) break
-      }
-    }
-
-    // Generic IB admission terms
-    keywords.push('IB diploma requirements')
-    keywords.push('International Baccalaureate admission')
-
-    return keywords
-  }
-
-  const keywords = generateSEOKeywords()
 
   return {
     title,
@@ -275,8 +168,7 @@ export async function generateMetadata({ params }: PageProps) {
     },
     alternates: {
       canonical: `${baseUrl}/programs/${id}`
-    },
-    keywords
+    }
   }
 }
 

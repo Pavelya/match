@@ -17,15 +17,6 @@ export const metadata: Metadata = {
   title: 'Study in Singapore with IB Diploma | Official University Guide (2027)',
   description:
     'Learn how Singapore universities (NUS, NTU, SMU) recognize the IB Diploma. Admission rules, grade expectations, and MTL requirements for the 2027 intake.',
-  keywords: [
-    'study in singapore with ib diploma',
-    'ib diploma singapore university admission',
-    'nus ib diploma requirements',
-    'ntu ib diploma requirements',
-    'smu ib diploma admission',
-    'singapore university ib points',
-    'ib diploma recognition singapore'
-  ],
   openGraph: {
     title: 'Study in Singapore with IB Diploma | Official University Guide (2027)',
     description:

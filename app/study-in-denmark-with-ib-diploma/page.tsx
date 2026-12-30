@@ -28,16 +28,6 @@ export const metadata: Metadata = {
   title: 'Study in Denmark with IB Diploma | Guide (2027)',
   description:
     'Official guide for IB students applying to Danish universities. Recognition, grade conversion, Quota system, and application via optagelse.dk (2027).',
-  keywords: [
-    'study in denmark with ib diploma',
-    'ib diploma denmark university admission',
-    'denmark ib recognition',
-    'ib points danish universities',
-    'danish university entrance ib diploma',
-    'ib students denmark requirements',
-    'optagelse.dk ib diploma',
-    'denmark ib grade conversion'
-  ],
   openGraph: {
     title: 'Study in Denmark with IB Diploma | Guide (2027)',
     description:

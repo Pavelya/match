@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { descriptionClamp, estimateLines, splitDescription } from './description'
+import { cutAtWord, descriptionClamp, estimateLines, splitDescription } from './description'
 
 const words = (chars: number) => 'a'.repeat(chars)
 
@@ -57,5 +57,29 @@ describe('splitDescription', () => {
       about: 'A program.\n\nIt mentions how competitive: it is.',
       competitive: null
     })
+  })
+})
+
+describe('cutAtWord', () => {
+  it('leaves text that fits alone', () => {
+    expect(cutAtWord('Founded in 1821.', 16)).toBe('Founded in 1821.')
+  })
+
+  it('ends at a whole word, with the ellipsis inside the limit', () => {
+    expect(cutAtWord('Founded in 1821, McGill is a public university', 25)).toBe(
+      'Founded in 1821, McGill…'
+    )
+    // The word that ends just before the ellipsis stays
+    expect(cutAtWord('Founded in 1821', 11)).toBe('Founded in…')
+    expect(cutAtWord('Founded in 1821', 10)).toBe('Founded…')
+  })
+
+  it('drops the punctuation the cut would leave hanging', () => {
+    expect(cutAtWord('Founded in 1821, McGill', 18)).toBe('Founded in 1821…')
+    expect(cutAtWord('Digital Media / Creative Arts', 17)).toBe('Digital Media…')
+  })
+
+  it('cuts a single word that is too long by itself', () => {
+    expect(cutAtWord('a'.repeat(20), 10)).toBe(`${'a'.repeat(9)}…`)
   })
 })

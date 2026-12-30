@@ -12,6 +12,7 @@ const { prismaMock } = vi.hoisted(() => ({
 
 vi.mock('@/lib/prisma', () => ({ prisma: prismaMock }))
 
+import { metadata as signInMetadata } from './auth/signin/layout'
 import sitemap from './sitemap'
 
 const BASE = 'https://www.ibmatch.com'
@@ -63,6 +64,13 @@ describe('sitemap', () => {
       select: { id: true, updatedAt: true }
     })
     expect(entries.some((entry) => entry.url.endsWith('/universities/u3'))).toBe(false)
+  })
+
+  it('leaves out the sign-in page, which is noindex', async () => {
+    const entries = await sitemap()
+
+    expect(entries.some((entry) => entry.url.includes('/auth/'))).toBe(false)
+    expect(signInMetadata.robots).toEqual({ index: false, follow: true })
   })
 
   it('keeps the program entries as they were', async () => {

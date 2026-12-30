@@ -161,9 +161,10 @@ deletes today's design.
 | The tooling advisories of December | 6.14 | 4 December 2026 | `npm audit` 9 → 0 and Dependabot's alerts 9–16 closed: the `minimatch` and `glob` overrides raised to 11.0.10 and 14.0.7, a new one moving `effect` to 3.22.6 under `@prisma/config`, and `cross-spawn`, `ws`, `engine.io` and `socket.io-adapter` refreshed inside their ranges. Nine packages moved, none joined or left. ESLint decides the same on every file and finds the same faults; the `prisma` CLI loads and checks its config as before |
 | The SEO and AI search plan | 7.3 | 6 November 2026 | #250. The January plan, deleted, became 7.9–7.12 in "The SEO order" in 7.3, from the live site: 220 of 1,815 sitemap URLs indexed, nothing below the guides linked, doubled titles. The owner allows every crawler, wants no `llms.txt`, and adds Bing (owner task 7). Nothing on the site changed |
 | Why Google turns down program pages | 7.13 | 6 November 2026 | Read-only. Of 718 program pages read and turned down, 176 had been shown in search and were taken out. Nothing on the page separates kept from turned down; the country does (Singapore keeps 72%, the UK 13%, Canada 10%). Google judged the old page, mostly the university's own catalogue text, and keeps the original where the university states its IB points. The owner chose a board for the program page (7.14). The 8 duplicates are most likely the sign-in page (7.10 step 7) |
+| Titles and descriptions | 7.10 | 30 December 2026 | #255. No page says "IB Match" twice, no program title cuts a word or shows a university by its initials (1,163 of 1,676 titles change), a description names the entry year its requirements were checked for, and Home's title starts with the name. `keywords` is gone from 33 files; the sign-in page is `noindex` and out of the sitemap; Privacy, Terms and Cookies have a canonical. The same day the December report moved 7.9 ahead of 7.14 ("The SEO order" in 7.3). Found 7.15 |
 
 **All done tasks:** 5.1–5.28 (5.15 decided: no change for now; 5.25 but for its step 6,
-which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 6.1–6.10, 6.12–6.14, 7.1, 7.3, 7.7, 7.8 and 7.13. Each section below records what
+which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 6.1–6.10, 6.12–6.14, 7.1, 7.3, 7.7, 7.8, 7.10 and 7.13. Each section below records what
 was done.
 
 ### 2. Can be done now — before release day and cleanup
@@ -195,11 +196,11 @@ published on release day (runbook steps 20 and 30).
 | R.1 | Inactive accounts: the first round | 7.6 Part D's switch | owner | Once the Privacy Policy that sets the rule is published: turn `INACTIVE_ACCOUNTS_ENABLED` on, send the first notices over a few days under Resend's daily limit, and press Delete 30 days later |
 | R.2 | Version X's unused scoring | 5.41 | small | The last step in the matching order at the top of this section |
 | R.2 | Country page shells | 7.2, the rest | medium | One route for the 23 guides, once R.2 deletes the 23 `<Country>Content.tsx` files |
-| Runbook step 41 | Titles and descriptions | 7.10 | small | First of the SEO tasks, in the order in 7.3. No title changes before the Search Console check |
-| 7.10 and a board | What a program page adds | 7.14 | small to medium | The board "D4.8 Program page · what it adds" can be drawn now; the build waits for 7.10, so a change has one cause, and goes before 7.9 |
-| R.2 and a board | Links to every university and program | 7.9 | small | The board "D4.12 Guide · universities" can be drawn now; the build waits for cleanup so only one design gets it |
-| 7.9 | Structured data | 7.12 | small | After 7.9, one change at a time |
+| 7.9 and a board | What a program page adds | 7.14 | small to medium | The board "D4.8 Program page · what it adds" can be drawn now. The build follows 7.9 since 30 December 2026 ("The SEO order" in 7.3) |
+| Its board | Links to every university and program | 7.9 | small | **Next in the SEO order.** The board "D4.12 Guide · universities" is drawn and waits for the owner. The build no longer waits for cleanup: it goes in the new design's guide template alone |
+| 7.14 | Structured data | 7.12 | small | After 7.14, one change at a time |
 | 7.10 + 2 weeks | "Official" in the guides' titles | 7.11 | tiny | The owner decides the word. Apart from 7.10, so a change in the guides' clicks has one cause |
+| Nothing | Titles of the other sign-in pages | 7.15 | tiny | Three pages under `/auth` show Home's title. Not a gate |
 | R.2 | `eslint-config-next` 16.4 | 6.11 | small to medium | Its React Compiler rules find 19 errors in 14 client components, some of which R.2 deletes; fix what is left |
 
 **For the owner, now:** install Node 24 LTS on the laptop (6.10); then `node -v` prints 24 and `npm ci` has no `EBADENGINE`. 5.37's last steps: export the Security Advisor's list for a session to answer,
@@ -315,12 +316,13 @@ Phase 7 — structural
 - [ ] 7.6 Inactive accounts: mark them silent, warn them, then delete them
 - [x] 7.7 Close three gaps in the matching tests (from 7.1 Part 4) (26 October 2026)
 - [x] 7.8 Say in the Privacy Policy that matching is a calculation, not a decision (from 7.4 and 5.40) — 30 October 2026
-- [ ] 7.9 Links that reach every university and program (from 7.3), after runbook step 44 and its board
-- [ ] 7.10 Titles and descriptions on program, university and Explore pages (from 7.3), after runbook step 41
+- [ ] 7.9 Links that reach every university and program (from 7.3), after its board
+- [x] 7.10 Titles and descriptions on program, university and Explore pages (from 7.3) — 30 December 2026
 - [ ] 7.11 "Official" in the guides' titles (from 7.3), two weeks after 7.10
-- [ ] 7.12 Structured data that says what the page says (from 7.3), after 7.9
+- [ ] 7.12 Structured data that says what the page says (from 7.3), after 7.14
 - [x] 7.13 Why Google reads program pages and leaves them out (from 7.3's exports) — 6 November 2026
-- [ ] 7.14 What a program page adds (from 7.13), after its board and 7.10, before 7.9's build
+- [ ] 7.14 What a program page adds (from 7.13), after its board and 7.9
+- [ ] 7.15 Titles of the other sign-in pages (from 7.10)
 
 Owner tasks — not AI work
 
@@ -5039,27 +5041,29 @@ four tasks, 7.9–7.12, in the order below. Nothing on the site changed.
 
 #### The SEO order
 
-One step, one session, one pull request, as everywhere else. **No site change before runbook step 41**
-(the Search Console check), because a change before it gives a fall two possible causes. The owner's steps
-and the board can run now. Runbook step 54 (`Next task in the SEO plan.`) means the first open row here.
+One step, one session, one pull request, as everywhere else. **Reordered 30 December 2026 (owner)**, from
+[The December report](#the-december-report-read-30-december-2026). Runbook step 54 (`Next task in the SEO
+plan.`) means the first open row here whose "Who" is a session.
 
 | Step | Status | Who | Paste this | What it does | When |
 |---|---|---|---|---|---|
-| 1 | Done, 6 November 2026 (owner) | You | Nothing to paste | Bing Webmaster Tools, and the Search Console and Bing exports. Owner task 7. Read the same day: [The exports](#the-exports-read-6-november-2026) | Now |
-| 2 | **Next**: partly done, 6 November 2026 (owner) | You | Nothing to paste | Three fixes outside the code: ask Google to index the 10 guides it left out (**requested 6 November**), make the bare domain's redirect permanent, and give Bing the `www` site. Owner task 8 | Now |
-| 3 | Done, 6 November 2026 | Session | `Do MAINT 7.13.` | Why Google reads program pages and leaves them out: the page was mostly the university's own text, and where the university states its IB points, Google keeps the original. You chose a board for the program page | Now |
-| 4 | Open | Session | `/design D4.12 Guide · universities` | The change board for 7.9: each guide lists its country's universities (`REBRANDING_tasks.md`, session 32) | Now |
-| 5 | Open | Session | `/design D4.8 Program page · what it adds` | The change board for 7.14: what a program page says that the university's own page doesn't (`REBRANDING_tasks.md`, session 33) | Now |
-| 6 | Open | Session | `Do MAINT 7.10.` | Titles and descriptions of Home, program, university and Explore pages; `keywords` removed; the sign-in page out of the index | After runbook step 41 |
-| 7 | Open | Session | `Do MAINT 7.14.` | Builds step 5's board: what a program page adds | After step 6 and the board approved |
-| 8 | Open | Session | `Do MAINT 7.9.` | Builds the board: every university and program is reachable by links | After step 7, runbook step 44 (R.2) and the board approved |
-| 9 | Open | Session | `Do MAINT 7.12.` | Structured data says what the page says | After step 8 |
-| 10 | Open | Session | `Do MAINT 7.11.` | "Official" in 12 guide titles: your decision, then the change | Two weeks after step 6, so a change in clicks has one cause |
+| 1 | Done, 6 November 2026 (owner) | You | Nothing to paste | Bing Webmaster Tools, and the Search Console and Bing exports. Owner task 7. Read the same day: [The exports](#the-exports-read-6-november-2026) | |
+| 2 | Done but for Bing | You | Nothing to paste | Fixes outside the code, owner task 8: indexing requested for the 10 guides (6 November); the bare domain's redirect is permanent (308, seen 30 December). Left: give Bing the `www` site | Now |
+| 3 | Done, 6 November 2026 | Session | `Do MAINT 7.13.` | Why Google reads program pages and leaves them out: the page was mostly the university's own text. You chose a board for the program page | |
+| 4 | Done, 30 December 2026 (#255) | Session | `Do MAINT 7.10.` | Titles and descriptions of Home, program, university and Explore pages; `keywords` removed; the sign-in page out of the index | |
+| 5 | **Next** | You | Nothing to paste | Approve the board "D4.12 Guide · universities", drawn 6 November as [a page of its own](https://claude.ai/artifact/4BtNYrG2QCoCEB7vQUTdZZ): each guide lists its country's universities | Now |
+| 6 | Open | Session | `Do MAINT 7.9.` | Builds the board: every university and program is reachable by links | After step 5. No longer after R.2 |
+| 7 | Open | Session, then you | `Do MAINT 7.5 Part D.`, then `Give every public page a share image.` | Links from other sites: schools and coordinators first. Runbook steps 52 and 52a | Now, beside the others |
+| 8 | Open | Session | `/design D4.8 Program page · what it adds` | The change board for 7.14: what a program page says that the university's own page doesn't (`REBRANDING_tasks.md`, session 33) | Now |
+| 9 | Open | Session | `Do MAINT 7.14.` | Builds step 8's board | After steps 6 and 8 |
+| 10 | Open | Session | `Do MAINT 7.12.` | Structured data says what the page says | After step 9 |
+| 11 | Open | Session | `Do MAINT 7.11.` | "Official" in 12 guide titles: your decision, then the change | Two weeks after step 4 deploys, and not in the same week as step 6, so a change in clicks has one cause |
 
-**Why this order (from the exports):** half the left-out pages were read and judged ("Crawled – currently
-not indexed", 757) and half never read ("Discovered – currently not indexed", 783). Links (7.9) answer the
-second half only, and send Google more of the pages it is already turning down, so 7.13 found out why it
-turns them down first, and 7.14 changes the program page before 7.9 links to it. The owner's three fixes cost nothing and touch no page.
+**Why links now come before the program page.** In November the left-out pages were half read and turned
+down, half never read, and 7.14 went first so that links led to pages worth keeping. By December four in
+five are "Discovered – currently not indexed", which is the half links answer. 7.9 waited for cleanup so
+that only one design got it; it goes in `components/guide/CountryGuidePage.tsx`, which only the new design
+uses, so R.2 deletes nothing of it.
 
 #### What the January plan asked for, and where it is now
 
@@ -5198,6 +5202,37 @@ URL or a student's query.
 - **SEO Analysis:** 12 titles too long, exactly the 12 guides with "Official" (66 to 87 characters with
   " | IB Match"): 7.11. It also suggests IndexNow (in Deliberately not doing) and notes no links from
   quality sites.
+
+#### The December report, read 30 December 2026
+
+The owner's Search Console Pages export: 1 October to 25 December, all known pages. Totals only.
+
+| | 20 October | 22 December |
+|---|---|---|
+| Indexed | 220 | 422 |
+| Crawled – currently not indexed | 757 | 268 |
+| Discovered – currently not indexed | 783 | 1,135 |
+| Redirect, duplicate, 404, alternate | 19 | 21 |
+| All known pages | 1,779 | 1,846 |
+
+- **Indexed pages nearly doubled**, most of it in two steps: 220 to 333 on 24 October, before release, and
+  315 to 422 between 7 November and 22 December.
+- **The turned-down pages fell by 489, more than the 202 the index gained,** while "Discovered" rose by 352.
+  So part of the 1,135 is probably pages Google read once and has not come back to, not pages it never read.
+  One vendor's study describes that move
+  ([Indexing Insight](https://indexinginsight.substack.com/p/new-study-after-190-days-since-last)); Google does
+  not document it.
+- **Impressions rose, then halved:** 121 a day in the week of 5 October, 673 in the week of 30 November, 314 in
+  the week of 21 December. The fall starts on 11 December. Google's December core update was running, by
+  [its dashboard](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history), and the site's last deploy
+  was a week earlier. Then came the holidays. The export cannot say which it was.
+- **No clicks in this export.** The Performance export for the last three months is still needed, for runbook
+  step 41 and as 7.10's baseline.
+- **Google's guide to crawling** names sites with a large share of "Discovered" pages among those it is for,
+  and gives popularity elsewhere on the web as one reason a page is crawled more
+  ([crawl budget](https://developers.google.com/crawling/docs/crawl-budget)). Hence step 7 in the order.
+- **Checked on the live site the same day:** Home, the requirements hub and two guides link to no university and
+  no program.
 
 ---
 
@@ -5964,8 +5999,10 @@ own list. The guides link to Explore and its country filter, nothing deeper. Goo
 through the sitemap alone, and a page that nothing links to is crawled late or left out. The guides are
 also where the clicks come from, so their links carry the most weight.
 
-**When:** the board "D4.12 Guide · universities" (`REBRANDING_tasks.md`, session 32). The build after
-runbook step 44, so only the new design gets it and R.2 deletes nothing new. 7.10 and 7.14 go before it.
+**When:** once the board "D4.12 Guide · universities" (`REBRANDING_tasks.md`, session 32) is approved.
+**Changed 30 December 2026 (owner):** it no longer waits for cleanup or for 7.14 ("The SEO order" in 7.3).
+Build it in `components/guide/CountryGuidePage.tsx`, which only the new design uses. `lib/guides/guides.test.ts`
+records how the two designs' guides differ, so its snapshot changes with the new section.
 
 **Steps:**
 
@@ -5985,7 +6022,8 @@ runbook step 44, so only the new design gets it and R.2 deletes nothing new. 7.1
 
 **Verify:** for three guides, `curl -s <guide> | grep -o 'href="/universities/[^"]*"' | sort -u | wc -l`
 equals a `count()` of that country's universities with programs. `npm run build` lists the guides as
-static with a one-week revalidate. A month after deploy, the owner notes the indexed count against 220.
+static with a one-week revalidate. A month after deploy, the owner notes the indexed count against 422
+(22 December 2026), and the "Discovered" count against 1,135.
 
 **Load:** 23 narrow reads a week.
 
@@ -5993,7 +6031,7 @@ static with a one-week revalidate. A month after deploy, the owner notes the ind
 
 ---
 
-### 7.10 — Titles and descriptions on program, university and Explore pages
+### 7.10 — Titles and descriptions on program, university and Explore pages — **done**
 
 **Outcome:** Home's title starts with the site's name, no page's title says "IB Match" twice or cuts a word, each program's description names the
 intake its requirements were checked for, no page sends a `keywords` tag, and the sign-in page is out of the
@@ -6062,6 +6100,31 @@ Terms and Cookies each send one canonical. `npm test`.
 
 **Session size:** Small.
 
+**Done 30 December 2026 (#255).**
+
+- **The program title.** Steps 2 and Verify disagreed: a 60-character budget with the suffix counted would
+  have changed McGill Education's title (59, or 70 with " | IB Match"), which Verify keeps. The budget is for
+  the title's own words, and it only chooses between two shapes, "IB Requirements: … | 30 Points" and
+  "IB: … | 30pts". Neither is ever cut, and both have the university's full name; a longer title is left for
+  the search engine to shorten. Over all 1,676 programs, from their public pages: 513 titles stay, 1,163
+  change, none says "IB Match" twice (167 did), none is cut (about 350 were), and no two are alike.
+- **The description's year** is `requirementsEntryYear`, as "for 2027 entry", and a program never checked names
+  none. `getProgram` already selected it. Descriptions end at a word, through `cutAtWord` in
+  `lib/programs/description.ts`.
+- **Home's title** (owner): "IB Match: university programs for IB Diploma students", also as the root layout's
+  default and on share cards. The `name` in Home's structured data keeps the old words, since this task may not
+  touch it: 7.12.
+- **Two more doubled titles,** not in the table: How it works and Support us name the site in their own words, so
+  they are sent without the suffix (`title.absolute`).
+- **`keywords`** is gone from all 33 files, and a test reads every page and layout for it and for a title of its
+  own with the site's name.
+- **The sign-in page** is `noindex, follow` and out of the sitemap. Whether it is the duplicates (8 in November,
+  9 in December) is not confirmed: the export gives their count, not their addresses.
+- **Checked:** the standing commands, and six faults put back one at a time, each caught by a test. On a local
+  server with no database, Home, one guide, How it works, Support us, Contact, For schools and sign-in rendered;
+  Explore, the hub and the legal pages answered 500 but sent the right title and canonical. Program and university
+  pages were checked through tests only. After the deploy, run Verify's `curl` lines on the live site.
+
 ---
 
 ### 7.11 — "Official" in the guides' titles
@@ -6116,10 +6179,12 @@ systems and Bing read it as facts, and some of those facts are wrong:
   organisation, "McGill University Alumni", where schema.org expects people; `sameAs` repeats `url`; and
   `logo` is the university's image, which may be a photo.
 
-**When:** after 7.9.
+**When:** after 7.14.
 
 **Steps:**
 
+0. Home: the `WebPage` `name` is still "IB Match - Find Your Perfect University Program". Give it the page's
+   title (7.10).
 1. Program: `hasCourse` and `educationalCredentialAwarded` move into `programPrerequisites`, unchanged
    inside.
 2. University: `programPrerequisites` in the catalogue; `acceptsCredential`, `alumni` and `sameAs` go;
@@ -6277,8 +6342,8 @@ to keep it, and the indexed count of program pages rises from 343 shown in Augus
 shown. Most of a page's text is the university's own catalogue paragraph, and where the university states
 its IB points itself, the program page repeats it.
 
-**When:** after the board "D4.8 Program page · what it adds" is approved, runbook step 41, and 7.10. Before
-7.9's build, so the links lead to pages worth keeping.
+**When:** after the board "D4.8 Program page · what it adds" is approved, and after 7.9. It was to go before
+7.9; changed 30 December 2026 ("The SEO order" in 7.3).
 
 **Steps:** build the approved board. Expected from its questions: the IB reading of the requirements first
 (what they mean for a student's six subjects, where the program stands among the country's others, how the
@@ -6295,6 +6360,31 @@ months after deploy, the owner exports the turned-down list again and the progra
 **Load:** none expected; the board says if a comparison needs a read, and the owner hears before the build.
 
 **Session size:** Small to medium, after the board.
+
+---
+
+### 7.15 — Titles of the other sign-in pages
+
+**Outcome:** No page under `/auth` shows Home's title.
+
+**Why (7.10, 30 December 2026):** `/auth/coordinator`, `/auth/error` and `/auth/verify-request` have no metadata of
+their own, so each sends the root layout's default title and `index, follow`. For the coordinator sign-in that is
+a second page in search with Home's title. `app/robots.ts` already keeps crawlers from the other two.
+
+**Steps:**
+
+1. A title each, such as "Coordinator sign in". The two invitation pages (`accept-invite/[token]`,
+   `accept-student-invite/[token]`) too, if they send Home's title.
+2. ✋ **The owner decides** whether `/auth/coordinator` stays in search. Recommended: it stays, since a coordinator may
+   search for it. The invitation pages: `noindex`.
+
+**Must not:** change `/auth/signin` (7.10).
+
+**Verify:** `curl -s <page> | grep -o '<title>[^<]*</title>'` on the three. `npm test`.
+
+**Load:** none.
+
+**Session size:** Tiny.
 
 ---
 
@@ -6354,9 +6444,9 @@ Not AI work, but they gate real value.
    - ~~**Search Console → URL Inspection** for each of the 10 guides it turned down (the UK, the USA,
      Australia, Singapore, Ireland, Israel, Japan, Estonia, the Czech Republic, Belgium): **Request
      indexing**.~~ Done 6 November 2026 (owner), all 10.
-   - **Vercel → Project → Domains → `ibmatch.com` → Edit:** the redirect to `www.ibmatch.com` answers 307,
+   - ~~**Vercel → Project → Domains → `ibmatch.com` → Edit:** the redirect to `www.ibmatch.com` answers 307,
      a temporary redirect. Make it permanent (308) if the dialog offers a status. Check with
-     `curl -sI https://ibmatch.com/ | head -1`.
+     `curl -sI https://ibmatch.com/ | head -1`.~~ Done: it answers 308 (seen 30 December 2026).
    - **Bing Webmaster Tools:** check that the property is `https://www.ibmatch.com`, not only the bare
      domain, and that `https://www.ibmatch.com/sitemap.xml` is submitted and read. Bing lists 33 pages,
      all on the bare domain, and no program or university.

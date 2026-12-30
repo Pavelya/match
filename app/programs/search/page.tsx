@@ -23,46 +23,14 @@ const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ibmatch.com'
 // Enhanced metadata for search page with IB-specific optimization (Task 3.1)
 // SEO-optimized page for discovery keywords: "IB program search", "university finder"
 export const metadata = {
-  title: 'Search IB Programs - Find Universities by IB Points | IB Match',
+  // The root layout adds " | IB Match"
+  title: 'Search IB Programs - Find Universities by IB Points',
   description:
     'Search 1000+ university programs by IB points, country, and field of study. Filter programs from 24-45 IB points across Computer Science, Engineering, Medicine, Business, and more. Find your perfect university match.',
   robots: {
     index: true,
     follow: true
   },
-  keywords: [
-    // Core search functionality
-    'IB program search',
-    'university program search',
-    'search universities by IB points',
-    'IB points filter',
-
-    // IB points ranges
-    'IB 45 points programs',
-    'IB 40 points programs',
-    'IB 35 points programs',
-    'IB 30 points programs',
-    'IB 24 points programs',
-
-    // Field categories
-    'Computer Science IB programs',
-    'Engineering IB programs',
-    'Medicine IB programs',
-    'Business IB programs',
-    'Arts IB programs',
-
-    // Search features
-    'filter programs by country',
-    'filter programs by field',
-    'IB university finder',
-    'IB program database',
-
-    // Discovery terms
-    'find IB programs',
-    'discover university programs',
-    'IB program directory',
-    'international university search'
-  ],
   openGraph: {
     title: 'Search IB Programs - Find Universities by IB Points | IB Match',
     description:

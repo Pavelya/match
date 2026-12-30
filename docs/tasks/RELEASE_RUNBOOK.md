@@ -56,7 +56,7 @@ next session: "steps 3 and 4 are done". It records them.
 | 3 Release day | 2 and 3 | 24–34 | **Now** |
 | 4 Silent accounts | 4 | 35–38 | Open |
 | 5 Watch, then cleanup | 5 | 39–49 | Open |
-| 6 SEO and marketing | | 50–54 | Planning started: step 50 done 6 November 2026 |
+| 6 SEO and marketing | | 50–54 | Started: step 50 done 6 November 2026, 7.10 done 30 December |
 
 **Live with the new UI by 6 November 2026 (owner).** Checked from outside that day: Home, the guides and the
 program pages answer in the new design (Home's new `h1`, the new logo in the JSON-LD, `BreadcrumbList` on a program),
@@ -86,8 +86,8 @@ The repository is public, so totals only.
 
 | What | Baseline, before release | R+16 |
 |---|---|---|
-| Indexed pages | 220| |
-| Search clicks, last 3 months |125 | |
+| Indexed pages | 220 | 377 on 22 November 2026, 422 on 22 December |
+| Search clicks, last 3 months | 125 | Not exported yet |
 | Top pages | https://www.ibmatch.com/, https://www.ibmatch.com/study-in-portugal-with-ib-diploma, https://www.ibmatch.com/study-in-austria-with-ib-diploma, https://www.ibmatch.com/study-in-spain-with-ib-diploma, https://www.ibmatch.com/study-in-italy-with-ib-diploma| |
 | Rich Results items: Home, one guide, one program | Not taken: the site was live before the test. 6 November, new design: Home 1 valid (Organization); program 3 valid (Breadcrumbs 1, Organization 2, with non-critical issues); guide not readable from the shared link | |
 | Upstash bandwidth and commands | | |
@@ -294,7 +294,7 @@ Part E, the daily job, is built only if you ask, after this round has gone well.
 
 | Step | Status | Who | When | What to do |
 |---|---|---|---|---|
-| 41 | Open | You | R+16, not R+14: Search Console's data lags a couple of days | Compare indexed pages and clicks with the baseline, and fill in [Numbers to record](#numbers-to-record). **No fall: go on.** A fall: stop, find the cause, and cleanup waits |
+| 41 | Partly done, 30 December 2026: indexed pages have not fallen. **Clicks are still to compare** | You | R+16, not R+14: Search Console's data lags a couple of days | Compare indexed pages and clicks with the baseline, and fill in [Numbers to record](#numbers-to-record). **No fall: go on.** A fall: stop, find the cause, and cleanup waits |
 
 ### Cleanup, in order
 
@@ -339,12 +339,12 @@ user: batch those changes.
 |---|---|---|---|---|---|
 | 50 | Done, 6 November 2026 (#250) | Session | From R+1 | `Do MAINT 7.3.` | Planning only: the January SEO plan becomes a short current list, ordered by the Search Console data, with your decisions on AI crawlers, `llms.txt` and Bing. It changes nothing on the site. Deletes `seo-ai-seo-implementation-plan.md` once the new list is in |
 | 50a | Done, 6 November 2026 (owner) | You | Now | Nothing to paste | **Bing and two Search Console exports** (`MAINT_tasks.md` owner task 7): import the site into Bing Webmaster Tools from Search Console; in Search Console, the Pages report's reasons with their counts, and the top 20 queries for the last 3 months. Read the same day in `MAINT_tasks.md` 7.3, "The exports". No code |
-| 50b | Partly done, 6 November 2026 (owner): indexing requested for the 10 guides | You | Now | Nothing to paste | **Three fixes outside the code** (`MAINT_tasks.md` owner task 8): ~~Request indexing for the 10 guides Google turned down~~ (done 6 November); make the bare domain's redirect to `www` permanent in Vercel; check Bing holds the `www` site and its sitemap. No page changes |
+| 50b | Partly done, 6 November 2026 (owner): indexing requested for the 10 guides | You | Now | Nothing to paste | **Three fixes outside the code** (`MAINT_tasks.md` owner task 8): ~~Request indexing for the 10 guides Google turned down~~ (done 6 November); ~~make the bare domain's redirect to `www` permanent in Vercel~~ (done, seen 30 December); check Bing holds the `www` site and its sitemap. No page changes |
 | 51 | Open | Session, then you | From R+1 | `Do MAINT 7.5 Part C.` | Planning only: how to bring students back without annoying them. You approve the options |
 | 52 | Open | Session, then you | From R+1 | `Do MAINT 7.5 Part D.` | Planning only: social media, LinkedIn for coordinators first. You approve the plan |
 | 52a | Open | Session | Before the first post in step 53 | `Give every public page a share image.` | 31 of the 35 public pages in the sitemap have no `og:image`, Home and all 23 guides among them, in either design, so a link to them shows no picture (`REBRANDING_tasks.md` 1.3). The dress rehearsal found it wider than that note says. Adds the image to their metadata. Titles, URLs, robots rules and structured data stay as they are, so the rule before step 41 allows it |
 | 53 | Open | You | After a stable first week, with Lens clear | Nothing to paste | Create the accounts and start organic posts, from step 52's plan. Footer links and `sameAs` wait for step 54 |
-| 54 | Open | Session | After step 41 | `Next task in the SEO plan.` | Runs the first open row of "The SEO order" in `MAINT_tasks.md` 7.3 (7.10, 7.14, 7.9, 7.12, 7.11; 7.13 done 6 November 2026), then the site changes from steps 51 and 52, one per session. The boards for 7.9 (`/design D4.12 Guide · universities`) and 7.14 (`/design D4.8 Program page · what it adds`) can be drawn before step 41. Footer links need a change board first (`REBRANDING_tasks.md`, Step 2) |
+| 54 | Open | Session | After step 41 | `Next task in the SEO plan.` | Runs the first open row of "The SEO order" in `MAINT_tasks.md` 7.3 (7.9, 7.14, 7.12, 7.11 since 30 December 2026; 7.10 and 7.13 done), then the site changes from steps 51 and 52, one per session. The boards for 7.9 (`/design D4.12 Guide · universities`) and 7.14 (`/design D4.8 Program page · what it adds`) come first; the first is drawn and waits for you. Footer links need a change board first (`REBRANDING_tasks.md`, Step 2) |
 
 ---
 

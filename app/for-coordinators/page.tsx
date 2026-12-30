@@ -22,15 +22,6 @@ export const metadata: Metadata = {
   title: 'For IB Coordinators',
   description:
     'Help your IB students navigate university admissions with confidence. Partner with IB Match to streamline university guidance and matching for your school.',
-  keywords: [
-    'IB coordinator tools',
-    'IB university guidance',
-    'university counseling for IB students',
-    'IB school management',
-    'IB predicted grades analysis',
-    'IB Diploma Programme counseling',
-    'student university matching'
-  ],
   openGraph: {
     title: 'For IB Coordinators | IB Match',
     description:

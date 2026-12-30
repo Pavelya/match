@@ -27,16 +27,6 @@ export const metadata: Metadata = {
   title: 'Study in Poland with IB Diploma | Guide (2027)',
   description:
     'Official guide for IB students applying to Polish universities. Automatic recognition, grade conversion, admission process, and language requirements (2027).',
-  keywords: [
-    'study in poland with ib diploma',
-    'ib diploma poland university admission',
-    'poland ib recognition',
-    'ib diploma polish university requirements',
-    'polish university entrance ib diploma',
-    'ib students poland admission',
-    'nawa ib diploma recognition',
-    'poland ib grade conversion'
-  ],
   openGraph: {
     title: 'Study in Poland with IB Diploma | Guide (2027)',
     description:

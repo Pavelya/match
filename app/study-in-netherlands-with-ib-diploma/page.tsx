@@ -29,16 +29,6 @@ export const metadata: Metadata = {
   title: 'Study in Netherlands with IB Diploma | Guide (2027)',
   description:
     'Official guide for IB students applying to Dutch universities. VWO equivalence, Studielink application, Numerus Fixus, and Nuffic recognition (2027).',
-  keywords: [
-    'study in netherlands with ib diploma',
-    'ib diploma netherlands university admission',
-    'netherlands ib recognition',
-    'ib diploma dutch university',
-    'dutch university entrance ib diploma',
-    'nuffic ib diploma vwo',
-    'studielink ib application',
-    'numerus fixus ib students'
-  ],
   openGraph: {
     title: 'Study in Netherlands with IB Diploma | Guide (2027)',
     description:

@@ -26,16 +26,6 @@ export const metadata: Metadata = {
   title: 'Study in Switzerland with IB Diploma | Official Guide (2027)',
   description:
     'Official guide for IB students entering Swiss universities. Requirements, recognition, language rules, and application processes (2027).',
-  keywords: [
-    'study in switzerland with ib diploma',
-    'ib diploma switzerland university admission',
-    'switzerland ib recognition',
-    'ib points swiss universities',
-    'swiss university entrance ib diploma',
-    'ib students switzerland requirements',
-    'ib diploma switzerland 2027',
-    'swiss university ib students'
-  ],
   openGraph: {
     title: 'Study in Switzerland with IB Diploma | Official Guide (2027)',
     description:

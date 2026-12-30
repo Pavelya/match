@@ -30,16 +30,6 @@ export const metadata: Metadata = {
   title: 'Study in Austria with IB Diploma | Official Guide (2027)',
   description:
     'Official guide for IB students applying to Austrian universities. Recognition, admission requirements, German language rules, and application deadlines (2027).',
-  keywords: [
-    'study in austria with ib diploma',
-    'ib diploma austria university admission',
-    'austria ib recognition',
-    'ib points austrian universities',
-    'austrian university entrance ib diploma',
-    'ib students austria requirements',
-    'ib diploma austria 2027',
-    'austrian university ib students'
-  ],
   openGraph: {
     title: 'Study in Austria with IB Diploma | Official Guide (2027)',
     description:

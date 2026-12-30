@@ -26,16 +26,6 @@ export const metadata: Metadata = {
   title: 'Study in Canada with IB Diploma | Official University Guide (2027)',
   description:
     'Official guide for IB students studying in Canada. IB recognition, provincial rules, admission criteria, and language requirements.',
-  keywords: [
-    'study in canada with ib diploma',
-    'ib diploma canada university admission',
-    'ib students canada requirements',
-    'ib canada grade conversion',
-    'ib diploma canadian universities',
-    'ib admission canada',
-    'ib diploma canada 2027',
-    'canadian universities ib students'
-  ],
   openGraph: {
     title: 'Study in Canada with IB Diploma | Official University Guide (2027)',
     description:

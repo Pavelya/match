@@ -28,16 +28,6 @@ export const metadata: Metadata = {
   title: 'Study in Ireland with IB Diploma | Guide (2027)',
   description:
     'Official guide for IB students applying to Irish universities. CAO points conversion, bonus points, HPAT, and application process (2027).',
-  keywords: [
-    'study in ireland with ib diploma',
-    'ib diploma ireland university admission',
-    'ireland ib recognition',
-    'ib points irish universities',
-    'cao ib points conversion',
-    'ib students ireland requirements',
-    'ireland ib diploma cao',
-    'ireland ib grade conversion'
-  ],
   openGraph: {
     title: 'Study in Ireland with IB Diploma | Guide (2027)',
     description:

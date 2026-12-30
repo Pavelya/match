@@ -110,7 +110,7 @@ export const revalidate = 604800 // 7 days
 |-------|--------|
 | `title` | `Study in {Country} with IB Diploma \| Official University Guide (2026)` — max 60 chars |
 | `description` | Max 155 chars. Must mention IB, country name, and 2–3 key topics |
-| `keywords` | Array of 6–8 long-tail keywords. Always include: `study in {country} with ib diploma`, `ib diploma {country} university admission` |
+| `keywords` | None. Google does not read the tag, and a test fails for a page that sends it (MAINT 7.10) |
 | `openGraph.title` | Same as title |
 | `openGraph.description` | Slightly expanded version of meta description |
 | `openGraph.type` | `'website'` |

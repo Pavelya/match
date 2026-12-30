@@ -16,9 +16,14 @@ import { LegalPage, updatedOn } from '@/components/legal/LegalPage'
 // and /terms (rebranding 4.3)
 export const revalidate = 3600
 
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ibmatch.com'
+
 export const metadata: Metadata = {
   title: 'Cookie Policy',
-  description: 'Learn about how IB Match uses cookies and your privacy choices.'
+  description: 'Learn about how IB Match uses cookies and your privacy choices.',
+  alternates: {
+    canonical: `${baseUrl}/cookies`
+  }
 }
 
 // Hardcoded fallback content

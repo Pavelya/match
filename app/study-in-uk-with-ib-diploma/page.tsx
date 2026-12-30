@@ -26,16 +26,6 @@ export const metadata: Metadata = {
   title: 'Study in the UK with IB Diploma | Official UCAS Guide (2027)',
   description:
     'Official guide for IB students applying to UK universities. UCAS process, IB recognition, entry requirements, and 2027 application deadlines.',
-  keywords: [
-    'study in the uk with ib diploma',
-    'ib diploma uk university admission',
-    'ucas ib diploma',
-    'uk ib requirements 2027',
-    'ib students uk deadlines',
-    'uk university entry ib',
-    'ib diploma united kingdom',
-    'ucas ib students'
-  ],
   openGraph: {
     title: 'Study in the UK with IB Diploma | Official UCAS Guide (2027)',
     description:
