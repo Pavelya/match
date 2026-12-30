@@ -210,6 +210,7 @@ function ColumnHead({ item, shortlist }: { item: ShortlistItem; shortlist: Short
       <span className="mt-2 flex min-w-0 flex-col pr-1.5 md:mt-3 md:pr-0">
         <Link
           href={`/programs/${item.id}`}
+          prefetch={false}
           className="w-fit rounded-chip text-[0.9375rem] leading-5 font-semibold break-words text-foreground underline-offset-3 hover:underline pressed:text-brand-ink pressed:underline md:text-[1.0625rem] md:leading-6"
         >
           {item.name}

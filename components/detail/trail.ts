@@ -12,6 +12,8 @@ import { countryGuide } from '@/lib/programs/country-guides'
 export interface Crumb {
   label: string
   href: string
+  /** For the university alone: prefetching a page made on request reads the database (MAINT 5.52) */
+  prefetch?: false
 }
 
 const EXPLORE: Crumb = { label: 'Explore', href: '/programs/search' }
@@ -27,7 +29,7 @@ export function programTrail(
 ): Crumb[] {
   return [
     ...universityTrail(country),
-    { label: university.name, href: `/universities/${university.id}` }
+    { label: university.name, href: `/universities/${university.id}`, prefetch: false }
   ]
 }
 

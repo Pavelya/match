@@ -9,7 +9,7 @@ describe('programTrail', () => {
     expect(programTrail(canada, toronto)).toEqual([
       { label: 'Explore', href: '/programs/search' },
       { label: 'Canada', href: '/study-in-canada-with-ib-diploma' },
-      { label: 'University of Toronto', href: '/universities/uoft' }
+      { label: 'University of Toronto', href: '/universities/uoft', prefetch: false }
     ])
   })
 

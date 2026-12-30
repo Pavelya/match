@@ -230,7 +230,12 @@ export function UniversityDetailClient({ university }: UniversityDetailClientPro
           </h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {university.programs.slice(0, 6).map((program) => (
-              <Link key={program.id} href={`/programs/${program.id}`} className="block">
+              <Link
+                key={program.id}
+                href={`/programs/${program.id}`}
+                prefetch={false}
+                className="block"
+              >
                 <Card className="h-full hover:bg-muted/50 transition-colors cursor-pointer">
                   <CardContent className="p-4">
                     <div className="flex items-start gap-3">

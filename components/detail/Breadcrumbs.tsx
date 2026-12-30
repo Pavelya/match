@@ -23,6 +23,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
             )}
             <Link
               href={crumb.href}
+              prefetch={crumb.prefetch}
               className="inline-flex min-h-8 items-center rounded-chip break-words text-muted-foreground underline decoration-line-2 underline-offset-3 hover:text-foreground hover:decoration-current"
             >
               {crumb.label}
