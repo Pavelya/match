@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { createElement, type ComponentType } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { CountryGuidePage } from '@/components/guide/CountryGuidePage'
 import { countryGuide } from '@/lib/programs/country-guides'
 import { QUESTIONS_ID, sectionId } from './guide'
@@ -13,8 +13,20 @@ import type { CountryGuide, GuideBlock, GuideSource } from './types'
  * The 23 country guides as data (rebranding 4.2). Until release each guide also lives in today's
  * design, as app/<guide>/<Country>Content.tsx, and an edit to one goes into the other. The last
  * test holds the two to that: it records, per guide, every way the words differ, and a change
- * made to one version alone changes the record.
+ * made to one version alone changes the record. The universities a guide lists (MAINT 7.9) come
+ * from the database, in the new design alone, and are no words of the guide's: they are here to
+ * show that the record leaves them out.
  */
+
+vi.mock('@/lib/prisma', () => ({
+  prisma: {
+    university: {
+      findMany: async () => [
+        { id: 'u1', name: 'University College Dublin', city: 'Dublin', _count: { programs: 25 } }
+      ]
+    }
+  }
+}))
 
 const appDir = path.join(__dirname, '..', '..', 'app')
 const guideDirs = readdirSync(appDir).filter((name) => /^study-in-.+-with-ib-diploma$/.test(name))
@@ -206,12 +218,10 @@ function wordDiff(a: string[], b: string[]): string[] {
 }
 
 describe("today's guide and the new design", () => {
-  it.each(guideDirs)('%s differ only as recorded', (dir) => {
+  it.each(guideDirs)('%s differ only as recorded', async (dir) => {
     const Content = Object.values(moduleIn(contentModules, dir))[0]
     const today = todaysParts(renderToStaticMarkup(createElement(Content)))
-    const now = newParts(
-      renderToStaticMarkup(createElement(CountryGuidePage, { guide: guideOf(dir) }))
-    )
+    const now = newParts(renderToStaticMarkup(await CountryGuidePage({ guide: guideOf(dir) })))
     expect(now.body).not.toBe('')
     // The hero's date and the band's buttons differ on every guide, so they are checked apart
     expect({
@@ -221,9 +231,9 @@ describe("today's guide and the new design", () => {
     }).toMatchSnapshot()
   })
 
-  it.each(guideDirs)('%s keeps every question and answer word for word', (dir) => {
+  it.each(guideDirs)('%s keeps every question and answer word for word', async (dir) => {
     const guide = guideOf(dir)
-    const html = renderToStaticMarkup(createElement(CountryGuidePage, { guide }))
+    const html = renderToStaticMarkup(await CountryGuidePage({ guide }))
     for (const item of guide.questions.items) {
       expect(decode(html)).toContain(richToText(item.answer))
     }

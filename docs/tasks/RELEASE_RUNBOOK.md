@@ -76,7 +76,7 @@ dips and the Search Console comparison means something.
 | R | Release day. A Tuesday or Wednesday, with the rest of the day free | Tuesday 17 November | Friday 6 November 2026 (owner) |
 | R+1, R+2 | Silent-account notices | 18 and 19 November | |
 | R+1 to R+3 | Legal task C | By 20 November | |
-| R+16 | Search Console check, then cleanup | Thursday 3 December | From Sunday 22 November 2026 |
+| R+16 | Search Console check, then cleanup | Thursday 3 December | Checked 30 December 2026: no fall |
 | Each notice + 30 days | Delete accounts that didn't come back | From 18 and 19 December | |
 | R + 3 months | First review of old invitations and sign-in records (step 40a) | By 17 February 2027 | |
 
@@ -87,8 +87,8 @@ The repository is public, so totals only.
 | What | Baseline, before release | R+16 |
 |---|---|---|
 | Indexed pages | 220 | 377 on 22 November 2026, 422 on 22 December |
-| Search clicks, last 3 months | 125 | Not exported yet |
-| Top pages | https://www.ibmatch.com/, https://www.ibmatch.com/study-in-portugal-with-ib-diploma, https://www.ibmatch.com/study-in-austria-with-ib-diploma, https://www.ibmatch.com/study-in-spain-with-ib-diploma, https://www.ibmatch.com/study-in-italy-with-ib-diploma| |
+| Search clicks, last 3 months | 125 | 226, from 29 September to 28 December |
+| Top pages | https://www.ibmatch.com/, https://www.ibmatch.com/study-in-portugal-with-ib-diploma, https://www.ibmatch.com/study-in-austria-with-ib-diploma, https://www.ibmatch.com/study-in-spain-with-ib-diploma, https://www.ibmatch.com/study-in-italy-with-ib-diploma| Home, then the Ireland, Spain, Sweden and Portugal guides |
 | Rich Results items: Home, one guide, one program | Not taken: the site was live before the test. 6 November, new design: Home 1 valid (Organization); program 3 valid (Breadcrumbs 1, Organization 2, with non-critical issues); guide not readable from the shared link | |
 | Upstash bandwidth and commands | | |
 | Supabase egress | | |
@@ -294,7 +294,7 @@ Part E, the daily job, is built only if you ask, after this round has gone well.
 
 | Step | Status | Who | When | What to do |
 |---|---|---|---|---|
-| 41 | Partly done, 30 December 2026: indexed pages have not fallen. **Clicks are still to compare** | You | R+16, not R+14: Search Console's data lags a couple of days | Compare indexed pages and clicks with the baseline, and fill in [Numbers to record](#numbers-to-record). **No fall: go on.** A fall: stop, find the cause, and cleanup waits |
+| 41 | Done, 30 December 2026 (owner's exports). **No fall:** indexed pages 220 to 422, clicks 125 to 226 | You | R+16, not R+14: Search Console's data lags a couple of days | Compare indexed pages and clicks with the baseline, and fill in [Numbers to record](#numbers-to-record). **No fall: go on.** A fall: stop, find the cause, and cleanup waits |
 
 ### Cleanup, in order
 
@@ -320,7 +320,7 @@ git grep -nE "\bR\.2\b|at cleanup|until cleanup" -- app components lib emails es
 |---|---|---|---|---|
 | 42 | Open | Session | `Do R.2, part 1 of 3: old screens and routes.` | Pages, components, country content, old routes and every list above. Each page loses its `showsNewUi()` branch |
 | 43 | Open | Session | `Do R.2, part 2 of 3: emails.` | R.2's "from 4.7" list. The inactivity notice's `{ newUi: true }` goes too |
-| 44 | Open | Session | `Do R.2, part 3 of 3: the switch, CSS and tokens.` | `lib/new-ui.ts`, the preview routes and bar, `NEW_UI_RELEASED`, scoped tokens to `:root`, Newsreader's preload, `LinkPending` in `ButtonLink` and `CardLink`. **CSS back to 32 KB or less.** The `git grep` above finds nothing left. Moves `docs/UX/design-refresh-2026/` to `docs/archive/`, except `04-design-system.md`, which moves to `docs/UX/` and stays current |
+| 44 | Open | Session | `Do R.2, part 3 of 3: the switch, CSS and tokens.` | `lib/new-ui.ts`, the preview routes and bar, `NEW_UI_RELEASED`, `NEW_UI_FOR_EVERYONE` in `.github/workflows/ci.yml`, scoped tokens to `:root`, Newsreader's preload, `LinkPending` in `ButtonLink` and `CardLink`. **CSS back to 32 KB or less.** The `git grep` above finds nothing left. Moves `docs/UX/design-refresh-2026/` to `docs/archive/`, except `04-design-system.md`, which moves to `docs/UX/` and stays current |
 | 45 | Open | You | Nothing to paste | **Only after step 44 is merged and deployed:** delete `NEW_UI_FOR_EVERYONE` from Vercel. Deleted earlier, the next deploy brings the old design back. `INACTIVE_ACCOUNTS_ENABLED` stays |
 | 46 | Open | Session | `Do MAINT 5.41.` | Step 10 of the matching order. You decide on Version X's unused scoring (recommended: delete). Then moves `DOC_2_matching-algo X.md`, `matching-algo-rollback-plan.md` and `5.18-shared-courses.md` to `docs/archive/`, and updates the code comments that cite them |
 | 47 | Open | Session | `Do MAINT 6.11.` | `eslint-config-next` 16.4. Count the errors again first: R.2 deletes some of them |
@@ -344,7 +344,7 @@ user: batch those changes.
 | 52 | Open | Session, then you | From R+1 | `Do MAINT 7.5 Part D.` | Planning only: social media, LinkedIn for coordinators first. You approve the plan |
 | 52a | Open | Session | Before the first post in step 53 | `Give every public page a share image.` | 31 of the 35 public pages in the sitemap have no `og:image`, Home and all 23 guides among them, in either design, so a link to them shows no picture (`REBRANDING_tasks.md` 1.3). The dress rehearsal found it wider than that note says. Adds the image to their metadata. Titles, URLs, robots rules and structured data stay as they are, so the rule before step 41 allows it |
 | 53 | Open | You | After a stable first week, with Lens clear | Nothing to paste | Create the accounts and start organic posts, from step 52's plan. Footer links and `sameAs` wait for step 54 |
-| 54 | Open | Session | After step 41 | `Next task in the SEO plan.` | Runs the first open row of "The SEO order" in `MAINT_tasks.md` 7.3 (7.9, 7.14, 7.12, 7.11 since 30 December 2026; 7.10 and 7.13 done), then the site changes from steps 51 and 52, one per session. The boards for 7.9 (`/design D4.12 Guide · universities`) and 7.14 (`/design D4.8 Program page · what it adds`) come first; the first is drawn and waits for you. Footer links need a change board first (`REBRANDING_tasks.md`, Step 2) |
+| 54 | Open | Session | After step 41 | `Next task in the SEO plan.` | Runs the first open row of "The SEO order" in `MAINT_tasks.md` 7.3 (7.14, 7.12, 7.11 since 30 December 2026; 7.9, 7.10 and 7.13 done), then the site changes from steps 51 and 52, one per session. 7.14's board (`/design D4.8 Program page · what it adds`) comes first. Footer links need a change board first (`REBRANDING_tasks.md`, Step 2) |
 
 ---
 

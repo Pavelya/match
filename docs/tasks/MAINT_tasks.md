@@ -105,10 +105,9 @@ Groups 2 and 3 then hold only open work. A finding from a session becomes a new 
 **The go-live has one file: [`RELEASE_RUNBOOK.md`](RELEASE_RUNBOOK.md)** (31 October 2026). It orders every open task
 that touches the release, and for that order it overrides groups 2 and 3 below.
 
-**Where the rebranding stands.** Release day (`REBRANDING_tasks.md` R.1) waits on the owner: Lens's
-clearance search and the Search Console baseline. The program card review (its 5.1) goes before it if
-it is ready. Cleanup (R.2) comes about two weeks after release, once Search Console shows no fall, and
-deletes today's design.
+**Where the rebranding stands.** Live since 6 November 2026. Search Console shows no fall (runbook step
+41, 30 December 2026), so that check no longer holds cleanup (`REBRANDING_tasks.md` R.2, runbook steps
+42–44), which deletes the old design.
 
 ### 1. Done — no need to return to these
 
@@ -162,9 +161,10 @@ deletes today's design.
 | The SEO and AI search plan | 7.3 | 6 November 2026 | #250. The January plan, deleted, became 7.9–7.12 in "The SEO order" in 7.3, from the live site: 220 of 1,815 sitemap URLs indexed, nothing below the guides linked, doubled titles. The owner allows every crawler, wants no `llms.txt`, and adds Bing (owner task 7). Nothing on the site changed |
 | Why Google turns down program pages | 7.13 | 6 November 2026 | Read-only. Of 718 program pages read and turned down, 176 had been shown in search and were taken out. Nothing on the page separates kept from turned down; the country does (Singapore keeps 72%, the UK 13%, Canada 10%). Google judged the old page, mostly the university's own catalogue text, and keeps the original where the university states its IB points. The owner chose a board for the program page (7.14). The 8 duplicates are most likely the sign-in page (7.10 step 7) |
 | Titles and descriptions | 7.10 | 30 December 2026 | #255. No page says "IB Match" twice, no program title cuts a word or shows a university by its initials (1,163 of 1,676 titles change), a description names the entry year its requirements were checked for, and Home's title starts with the name. `keywords` is gone from 33 files; the sign-in page is `noindex` and out of the sitemap; Privacy, Terms and Cookies have a canonical. The same day the December report moved 7.9 ahead of 7.14 ("The SEO order" in 7.3). Found 7.15 |
+| Links to every university and program | 7.9 | 30 December 2026 | #256. Each country guide lists its country's universities, each row a link to its page, so a crawler reaches all 104 from the 23 guides, and every program from there. Read when a guide is built, then once a week: 23 small reads. The rows don't prefetch, or each one on screen would run four queries. Found 5.52 |
 
 **All done tasks:** 5.1–5.28 (5.15 decided: no change for now; 5.25 but for its step 6,
-which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 6.1–6.10, 6.12–6.14, 7.1, 7.3, 7.7, 7.8, 7.10 and 7.13. Each section below records what
+which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 6.1–6.10, 6.12–6.14, 7.1, 7.3, 7.7–7.10 and 7.13. Each section below records what
 was done.
 
 ### 2. Can be done now — before release day and cleanup
@@ -180,6 +180,7 @@ October 2026; a new finding gets a row here.
 |---|---|---|---|
 | A Matches load that outlasts a save | 5.48 | small | A load already running when a save lands can store the old list after the clear, for up to 30 minutes. Rare, and from reading the code. Not a release step |
 | "Open to all fields" in the account export | 5.51 | small | The student's download holds "open to all locations" but not its partner, so it leaves out one stated preference. Not a gate |
+| Links that read the database before anyone opens them | 5.52 | small | A program or university link on screen runs four to six queries for a page nobody opened. Measured on a university page; Explore, Matches and the Shortlist link the same way. It is Supabase egress |
 
 The matching tasks 5.40–5.45 run in the order at the top of this section, not from here.
 
@@ -196,8 +197,7 @@ published on release day (runbook steps 20 and 30).
 | R.1 | Inactive accounts: the first round | 7.6 Part D's switch | owner | Once the Privacy Policy that sets the rule is published: turn `INACTIVE_ACCOUNTS_ENABLED` on, send the first notices over a few days under Resend's daily limit, and press Delete 30 days later |
 | R.2 | Version X's unused scoring | 5.41 | small | The last step in the matching order at the top of this section |
 | R.2 | Country page shells | 7.2, the rest | medium | One route for the 23 guides, once R.2 deletes the 23 `<Country>Content.tsx` files |
-| 7.9 and a board | What a program page adds | 7.14 | small to medium | The board "D4.8 Program page · what it adds" can be drawn now. The build follows 7.9 since 30 December 2026 ("The SEO order" in 7.3) |
-| Its board | Links to every university and program | 7.9 | small | **Next in the SEO order.** The board "D4.12 Guide · universities" is drawn and waits for the owner. The build no longer waits for cleanup: it goes in the new design's guide template alone |
+| Its board | What a program page adds | 7.14 | small to medium | The board "D4.8 Program page · what it adds" can be drawn now. The build was to follow 7.9, which is done ("The SEO order" in 7.3) |
 | 7.14 | Structured data | 7.12 | small | After 7.14, one change at a time |
 | 7.10 + 2 weeks | "Official" in the guides' titles | 7.11 | tiny | The owner decides the word. Apart from 7.10, so a change in the guides' clicks has one cause |
 | Nothing | Titles of the other sign-in pages | 7.15 | tiny | Three pages under `/auth` show Home's title. Not a gate |
@@ -286,6 +286,7 @@ Phase 5 — quick wins
 - [x] 5.49 Keep the Shortlist count in memory, not in the browser's storage (from the legal text for release); gates runbook step 30 — 2 November 2026
 - [x] 5.50 Delete old invitations and sign-in records every three months (from the legal text for release) — 2 November 2026; the routine stays with the owner
 - [ ] 5.51 Add "open to all fields" to the student's account export (from the check of the release text)
+- [ ] 5.52 Stop links from reading the database before anyone opens them (from 7.9)
 
 Phase 6 — dependency majors
 
@@ -316,12 +317,12 @@ Phase 7 — structural
 - [ ] 7.6 Inactive accounts: mark them silent, warn them, then delete them
 - [x] 7.7 Close three gaps in the matching tests (from 7.1 Part 4) (26 October 2026)
 - [x] 7.8 Say in the Privacy Policy that matching is a calculation, not a decision (from 7.4 and 5.40) — 30 October 2026
-- [ ] 7.9 Links that reach every university and program (from 7.3), after its board
+- [x] 7.9 Links that reach every university and program (from 7.3) — 30 December 2026
 - [x] 7.10 Titles and descriptions on program, university and Explore pages (from 7.3) — 30 December 2026
 - [ ] 7.11 "Official" in the guides' titles (from 7.3), two weeks after 7.10
 - [ ] 7.12 Structured data that says what the page says (from 7.3), after 7.14
 - [x] 7.13 Why Google reads program pages and leaves them out (from 7.3's exports) — 6 November 2026
-- [ ] 7.14 What a program page adds (from 7.13), after its board and 7.9
+- [ ] 7.14 What a program page adds (from 7.13), after its board
 - [ ] 7.15 Titles of the other sign-in pages (from 7.10)
 
 Owner tasks — not AI work
@@ -3701,6 +3702,39 @@ includes preferences. `app/api/students/account/export/route.ts` selects and ret
 
 ---
 
+### 5.52 — Stop links from reading the database before anyone opens them
+
+**Outcome:** A program or university link on screen costs no database query until someone opens it.
+
+**Why (found 30 December 2026, building 7.9):** in production Next prefetches a `<Link>` once it is on screen. For a
+page made on request, as program and university pages are, it asks for the route's tree first, which reads nothing,
+then for the page up to its nearest `loading.tsx`. Even with no `loading.tsx`, that second request runs
+`generateMetadata`: six queries for a program, four for a university. So a list of programs costs up
+to six queries a row on every visit, for pages mostly never opened. Measured on a local production build of `/universities/[id]`: 4 queries for
+the page itself, 58 with its prefetches on a 900px screen, more as the visitor scrolls. `REBRANDING_tasks.md` 2.4 left
+`loading.tsx` out so that this would not happen; it stops the page from being rendered, not its metadata.
+
+**Steps:**
+
+1. Measure first, on a production build with a local database (Next doesn't prefetch in development): the queries
+   each of Explore, Matches, the Shortlist, a program page and a university page runs, with and without prefetching.
+   Count what one program's metadata reads in bytes, and set it against the 5 GB of egress.
+2. `prefetch={false}` on the links to `/programs/[id]` and `/universities/[id]`, where 1 shows it matters. Nothing is
+   lost on a click: the page itself was never prefetched. `git grep -n "/programs/\${\|/universities/\${" -- app components`
+   finds them.
+3. A test that holds it, such as one that reads the source for a link to either route without it.
+
+**Must not:** add a `loading.tsx` to either route (2.4 says why); change prefetching to static pages, which costs no
+query; read production to measure.
+
+**Verify:** the standing commands, and step 1's counts again after the change.
+
+**Load:** fewer reads. Not a release step.
+
+**Session size:** Small.
+
+---
+
 ## Phase 6 — Dependency majors
 
 One major per session. Sequential — do not batch them, because when something breaks
@@ -5051,13 +5085,13 @@ plan.`) means the first open row here whose "Who" is a session.
 | 2 | Done but for Bing | You | Nothing to paste | Fixes outside the code, owner task 8: indexing requested for the 10 guides (6 November); the bare domain's redirect is permanent (308, seen 30 December). Left: give Bing the `www` site | Now |
 | 3 | Done, 6 November 2026 | Session | `Do MAINT 7.13.` | Why Google reads program pages and leaves them out: the page was mostly the university's own text. You chose a board for the program page | |
 | 4 | Done, 30 December 2026 (#255) | Session | `Do MAINT 7.10.` | Titles and descriptions of Home, program, university and Explore pages; `keywords` removed; the sign-in page out of the index | |
-| 5 | **Next** | You | Nothing to paste | Approve the board "D4.12 Guide · universities", drawn 6 November as [a page of its own](https://claude.ai/artifact/4BtNYrG2QCoCEB7vQUTdZZ): each guide lists its country's universities | Now |
-| 6 | Open | Session | `Do MAINT 7.9.` | Builds the board: every university and program is reachable by links | After step 5. No longer after R.2 |
-| 7 | Open | Session, then you | `Do MAINT 7.5 Part D.`, then `Give every public page a share image.` | Links from other sites: schools and coordinators first. Runbook steps 52 and 52a | Now, beside the others |
+| 5 | Done, 30 December 2026 (owner) | You | Nothing to paste | Approved the board "D4.12 Guide · universities", every recommendation: each guide lists its country's universities | |
+| 6 | Done, 30 December 2026 (#256) | Session | `Do MAINT 7.9.` | Builds the board: every university and program is reachable by links | |
+| 7 | **Next** | Session, then you | `Do MAINT 7.5 Part D.`, then `Give every public page a share image.` | Links from other sites: schools and coordinators first. Runbook steps 52 and 52a | Now, beside the others |
 | 8 | Open | Session | `/design D4.8 Program page · what it adds` | The change board for 7.14: what a program page says that the university's own page doesn't (`REBRANDING_tasks.md`, session 33) | Now |
-| 9 | Open | Session | `Do MAINT 7.14.` | Builds step 8's board | After steps 6 and 8 |
+| 9 | Open | Session | `Do MAINT 7.14.` | Builds step 8's board | After step 8 |
 | 10 | Open | Session | `Do MAINT 7.12.` | Structured data says what the page says | After step 9 |
-| 11 | Open | Session | `Do MAINT 7.11.` | "Official" in 12 guide titles: your decision, then the change | Two weeks after step 4 deploys, and not in the same week as step 6, so a change in clicks has one cause |
+| 11 | Open | Session | `Do MAINT 7.11.` | "Official" in 12 guide titles: your decision, then the change | From 14 January 2027: two weeks after steps 4 and 6, so a change in clicks has one cause |
 
 **Why links now come before the program page.** In November the left-out pages were half read and turned
 down, half never read, and 7.14 went first so that links led to pages worth keeping. By December four in
@@ -5226,13 +5260,50 @@ The owner's Search Console Pages export: 1 October to 25 December, all known pag
   the week of 21 December. The fall starts on 11 December. Google's December core update was running, by
   [its dashboard](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history), and the site's last deploy
   was a week earlier. Then came the holidays. The export cannot say which it was.
-- **No clicks in this export.** The Performance export for the last three months is still needed, for runbook
-  step 41 and as 7.10's baseline.
+- **No clicks in this export.** They came later the same day: [The clicks](#the-clicks-read-30-december-2026).
 - **Google's guide to crawling** names sites with a large share of "Discovered" pages among those it is for,
   and gives popularity elsewhere on the web as one reason a page is crawled more
   ([crawl budget](https://developers.google.com/crawling/docs/crawl-budget)). Hence step 7 in the order.
 - **Checked on the live site the same day:** Home, the requirements hub and two guides link to no university and
   no program.
+
+#### The clicks, read 30 December 2026
+
+The owner's Search Console Performance export: 29 September to 28 December. Totals only, never a student's query.
+This is the baseline for 7.10 and 7.9, which reached the site after it ends.
+
+**226 clicks in three months, against 125 before release**, from 32,237 impressions at an average position of 28.5.
+
+| Pages | Clicks | Impressions | Average position | Clicks to 3 November |
+|---|---|---|---|---|
+| Home | 62 | 310 | 4 | 64 |
+| 21 guides | 115 | 21,118 | 31 | 49 |
+| 368 programs | 38 | 9,179 | 22 | 15 |
+| Explore | 9 | 118 | 6 | in "else" |
+| The requirements hub | 1 | 1,451 | 45 | 0 |
+| 51 universities | 1 | 673 | 34 | 0 |
+| Everything else | 0 | 459 | | 1 |
+
+By page, impressions add up to a little more than the total: a search that shows two of the site's pages counts for both.
+
+| | Clicks a day | Impressions a day | Average position |
+|---|---|---|---|
+| October | 1.4 | 199 | 43 |
+| November | 3.2 | 429 | 26 |
+| 1–28 December | 3.0 | 466 | 24 |
+| Since 11 December | 2.7 | 348 | 21 |
+
+- **The guides and the programs brought the growth**; Home stands still. The Ireland, Spain, Sweden and Portugal
+  guides lead, after Home.
+- **The December fall is in impressions more than in clicks**, and the average position went on improving through
+  it. That fits fewer searches over the holidays better than lost places, but the export cannot prove it.
+- **Universities have next to no clicks:** 51 pages were shown and one was clicked. They are what 7.9 links to.
+- **The site's own name** still comes third: 28 clicks from 92 impressions. 7.10 changed Home's title for this;
+  look again at the end of January.
+- **The sign-in page was shown at two addresses,** one of them with a `callbackUrl`, with no clicks. So it was
+  indexed more than once, as 7.13 guessed; 7.10 took it out.
+- **59% of the listed queries' impressions are still the searches joined by ";"**. Leave them out of any decision.
+- **Phones still convert better:** 86 clicks from 7,717 impressions at position 17; desktops 135 from 24,292 at 32.
 
 ---
 
@@ -5986,7 +6057,7 @@ hold the seven `[LAWYER]` notes group 2 counts; it was six before.
 
 ---
 
-### 7.9 — Links that reach every university and program
+### 7.9 — Links that reach every university and program — **done**
 
 **Outcome:** A crawler that starts at Home reaches every university page with programs by ordinary links,
 and every program through its university's page. Search Console's indexed count rises from the 220
@@ -6028,6 +6099,26 @@ static with a one-week revalidate. A month after deploy, the owner notes the ind
 **Load:** 23 narrow reads a week.
 
 **Session size:** Small, after the board.
+
+**Done 30 December 2026 (#256),** from the board "D4.12 Guide · universities", approved the same day, every
+recommendation.
+
+- **What each guide has now:** a section after the questions, "Universities in {country} on IB Match", with a line
+  that counts the programs and universities and one row for each university: its name, its city and its number of
+  programs. The whole row is one link. "Universities" is last in "On this page".
+- **Where:** `lib/guides/universities.ts` reads and sorts, `components/guide/GuideUniversities.tsx` draws. It sits
+  after `</article>`, so the guide's structured data and its speakable selectors still describe the guide's own words.
+- **The rows don't prefetch.** Next prefetches a link once it is on screen, and for a page made on request that runs
+  the page's metadata: the USA's list ran 48 queries, four for each university, before anyone opened one. With
+  `prefetch={false}` it runs none. The same happens on other pages today: 5.52.
+- **Checked** on a production build against a local database holding the live catalogue's 104 universities and their
+  program counts: every guide links exactly its own country's universities, 104 in all, and a university with no
+  programs is left out. All 23 are static with a one-week revalidate. Their titles, descriptions, canonicals, share
+  tags, structured data and article words are the same as the live pages'. CSS grows by 44 bytes and JavaScript by
+  none. Fourteen faults put in one at a time were each caught by a test.
+- **CI builds the new design now.** `NEW_UI_FOR_EVERYONE` was not set in `ci.yml`, so its build prerendered the old
+  design and would never have run this read. R.2 takes the line out with the switch.
+- **Left, after the deploy:** Verify's `curl` on three guides, then the owner's two counts at the end of January.
 
 ---
 
@@ -6123,7 +6214,8 @@ Terms and Cookies each send one canonical. `npm test`.
 - **Checked:** the standing commands, and six faults put back one at a time, each caught by a test. On a local
   server with no database, Home, one guide, How it works, Support us, Contact, For schools and sign-in rendered;
   Explore, the hub and the legal pages answered 500 but sent the right title and canonical. Program and university
-  pages were checked through tests only. After the deploy, run Verify's `curl` lines on the live site.
+  pages were checked through tests only. **Checked on the live site after the deploy, 30 December:** every page in
+  Verify has its new title, and the sign-in page, the canonicals and `keywords` are as intended.
 
 ---
 

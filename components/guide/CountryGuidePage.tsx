@@ -14,17 +14,23 @@ import {
   sectionId
 } from '@/lib/guides/guide'
 import type { CountryGuide, GuideSection } from '@/lib/guides/types'
+import { guideUniversities } from '@/lib/guides/universities'
 import { cn } from '@/lib/utils'
 import { GuideBlocks, GuideSources } from './GuideBlocks'
+import { GuideUniversities, UNIVERSITIES_ID, UNIVERSITIES_LABEL } from './GuideUniversities'
 import { QuestionsPanel, disclosureChevron } from './QuestionsPanel'
 import { ExternalAnchor, RichText } from './RichText'
 
 /*
  * Every country guide in the new design (rebranding 4.2, boards "D4.12 Country guide", "… · other
- * guides" and "… · phone", approved 18 October 2026), from the guide's data. Prebuilt, and it
- * reads nothing: server components only, so it sends no JavaScript of its own. The metadata and
- * JSON-LD stay in each page.tsx, shared with today's guide; the hero paragraph, each section and
- * each answer carry the classes their speakable selectors name.
+ * guides" and "… · phone", approved 18 October 2026), from the guide's data. Prebuilt, and server
+ * components only, so it sends no JavaScript of its own. The metadata and JSON-LD stay in each
+ * page.tsx, shared with today's guide; the hero paragraph, each section and each answer carry the
+ * classes their speakable selectors name.
+ *
+ * It reads one thing, once a build and then once a week: the country's universities, which it
+ * lists after the article (MAINT 7.9, board "D4.12 Guide · universities"). A country with none
+ * gets neither the section nor its entry in "On this page".
  *
  * Desktop, from 1024px: "On this page" in a sticky 248px column, then the 720px text column. The
  * hero comes first in the page so the h1 is the first heading; the grid places the column beside
@@ -33,12 +39,14 @@ import { ExternalAnchor, RichText } from './RichText'
 
 const container = cn(containerClass, 'px-4 md:px-6')
 
-export function CountryGuidePage({ guide }: { guide: CountryGuide }) {
+export async function CountryGuidePage({ guide }: { guide: CountryGuide }) {
   const name = countryName(guide)
+  const universities = await guideUniversities(guide.countryCode)
   const explore = { href: exploreHref(guide), label: `Explore programs in ${name}` }
   const contents = [
     ...guide.sections.map((section) => ({ id: sectionId(section.label), label: section.label })),
-    { id: QUESTIONS_ID, label: QUESTIONS_LABEL }
+    { id: QUESTIONS_ID, label: QUESTIONS_LABEL },
+    ...(universities.length > 0 ? [{ id: UNIVERSITIES_ID, label: UNIVERSITIES_LABEL }] : [])
   ]
   return (
     <main>
@@ -100,12 +108,21 @@ export function CountryGuidePage({ guide }: { guide: CountryGuide }) {
             </ol>
           </nav>
         </details>
-        <article className="min-w-0 lg:col-start-2 lg:row-start-2">
-          {guide.sections.map((section) => (
-            <Section key={section.label} section={section} />
-          ))}
-          <Questions guide={guide} />
-        </article>
+        <div className="min-w-0 lg:col-start-2 lg:row-start-2">
+          <article>
+            {guide.sections.map((section) => (
+              <Section key={section.label} section={section} />
+            ))}
+            <Questions guide={guide} last={universities.length === 0} />
+          </article>
+          {universities.length > 0 && (
+            <GuideUniversities
+              country={name}
+              universities={universities}
+              className={cn(sectionClass, lastSectionClass)}
+            />
+          )}
+        </div>
       </div>
 
       <section aria-labelledby="more-guides" className="border-y border-border bg-card">
@@ -231,12 +248,19 @@ function ArrowLink({ href, label }: { href: string; label: string }) {
 
 /** Sections sit on the paper, divided by a hairline; a jump lands the h2 under the header */
 const sectionClass =
-  'content-section flex scroll-mt-14 flex-col gap-5 border-t border-border pt-10 pb-11 md:scroll-mt-16 md:pt-12 md:pb-14'
+  'flex scroll-mt-14 flex-col gap-5 border-t border-border pt-10 pb-11 md:scroll-mt-16 md:pt-12 md:pb-14'
+
+/** More space under the last one, before "More country guides" */
+const lastSectionClass = 'pb-12 md:pb-18'
 
 function Section({ section }: { section: GuideSection }) {
   const id = sectionId(section.label)
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className={sectionClass}>
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={cn('content-section', sectionClass)}
+    >
       <h2 id={`${id}-heading`} className="mb-1 text-h1">
         {section.heading}
       </h2>
@@ -247,13 +271,13 @@ function Section({ section }: { section: GuideSection }) {
 }
 
 /** The questions, collapsed, as Explore's (D4.7); the answers stay in the server HTML */
-function Questions({ guide }: { guide: CountryGuide }) {
+function Questions({ guide, last }: { guide: CountryGuide; last: boolean }) {
   const { heading, items, after } = guide.questions
   return (
     <section
       id={QUESTIONS_ID}
       aria-labelledby={`${QUESTIONS_ID}-heading`}
-      className={cn(sectionClass, 'pb-12 md:pb-18')}
+      className={cn('content-section', sectionClass, last && lastSectionClass)}
     >
       <h2 id={`${QUESTIONS_ID}-heading`} className="mb-1 text-h1">
         {heading}
