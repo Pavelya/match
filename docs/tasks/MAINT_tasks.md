@@ -162,9 +162,10 @@ that touches the release, and for that order it overrides groups 2 and 3 below.
 | Why Google turns down program pages | 7.13 | 6 November 2026 | Read-only. Of 718 program pages read and turned down, 176 had been shown in search and were taken out. Nothing on the page separates kept from turned down; the country does (Singapore keeps 72%, the UK 13%, Canada 10%). Google judged the old page, mostly the university's own catalogue text, and keeps the original where the university states its IB points. The owner chose a board for the program page (7.14). The 8 duplicates are most likely the sign-in page (7.10 step 7) |
 | Titles and descriptions | 7.10 | 30 December 2026 | #255. No page says "IB Match" twice, no program title cuts a word or shows a university by its initials (1,163 of 1,676 titles change), a description names the entry year its requirements were checked for, and Home's title starts with the name. `keywords` is gone from 33 files; the sign-in page is `noindex` and out of the sitemap; Privacy, Terms and Cookies have a canonical. The same day the December report moved 7.9 ahead of 7.14 ("The SEO order" in 7.3). Found 7.15 |
 | Links to every university and program | 7.9 | 30 December 2026 | #256. Each country guide lists its country's universities, each row a link to its page, so a crawler reaches all 104 from the 23 guides, and every program from there. Read when a guide is built, then once a week: 23 small reads. The rows don't prefetch, or each one on screen would run four queries. Found 5.52 |
+| The advisories of late December | 6.15 | 30 December 2026 | `npm audit` 13 → 0, for Dependabot's 11 alerts on six packages: `vite` 8.3.7, `mysql2` 3.25.0, `minimatch` 11.0.25, `postcss-selector-parser` 6.1.6, `semver` 7.8.6 and 6.3.2, and a new override moving `domutils` to 4.1.2 under `htmlparser2`. Nothing they fix was reachable on the site. ESLint's decisions, every email and the compiled CSS are byte-identical |
 
 **All done tasks:** 5.1–5.28 (5.15 decided: no change for now; 5.25 but for its step 6,
-which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 6.1–6.10, 6.12–6.14, 7.1, 7.3, 7.7–7.10 and 7.13. Each section below records what
+which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 6.1–6.10, 6.12–6.15, 7.1, 7.3, 7.7–7.10 and 7.13. Each section below records what
 was done.
 
 ### 2. Can be done now — before release day and cleanup
@@ -307,6 +308,7 @@ Phase 6 — dependency majors
 - [x] 6.12 The advisories of 31 October (release runbook, step 7) — 31 October 2026
 - [x] 6.13 Next.js 16.4.3 → 16.4.6 — 4 December 2026
 - [x] 6.14 The tooling advisories of December (from 6.13) — 4 December 2026
+- [x] 6.15 The advisories of late December — 30 December 2026
 
 Phase 7 — structural
 
@@ -355,7 +357,7 @@ documentation and has been correct every time it was consulted.
 
 | | |
 |---|---|
-| Vulnerabilities | 0 on 4 December 2026: 6.13 closed `next`'s seven, 6.14 the nine tooling entries after them. 0 from 6.12 (31 October 2026), which closed 23 from three new advisories. Before that, 12 had been published since 6.4 left 0: 6.8 closed `next`'s critical ones and `sharp`, 6.9 the other ten. Before that, session 3 closed all 4 high, session 4 closed `qs` with Stripe 22, session 5 closed the last moderate (`@humanfs/node`, via eslint) |
+| Vulnerabilities | 0 on 30 December 2026: 6.15 closed 13 entries from 11 alerts. 0 on 4 December 2026: 6.13 closed `next`'s seven, 6.14 the nine tooling entries after them. 0 from 6.12 (31 October 2026), which closed 23 from three new advisories. Before that, 12 had been published since 6.4 left 0: 6.8 closed `next`'s critical ones and `sharp`, 6.9 the other ten. Before that, session 3 closed all 4 high, session 4 closed `qs` with Stripe 22, session 5 closed the last moderate (`@humanfs/node`, via eslint) |
 | Type check / lint / format | clean — 0 errors, 0 warnings |
 | CI | type-check, lint (`--max-warnings 0`), `prettier --check`, both test suites, and a production build against a throwaway Postgres |
 | Tests | Vitest 5 (`npm test`), the only suite since 7.1 Part 4 moved the matching algorithm's scripts into it (26 October 2026). Session 8 added tests to CI; before that CI ran none |
@@ -4429,6 +4431,48 @@ and a good one loads. `email export` found every template and stopped at `inacti
 
 **Not checked:** `npm run email:dev`, which still asks to install `@react-email/preview-server` (6.9), so the
 `socket.io` side of the preview never ran. The Dependabot alerts close when this reaches `main`.
+
+---
+
+### 6.15 — The advisories of late December — **done**
+
+**Outcome:** `npm audit` at 0, and Dependabot's alerts 17 and 19 to 28 closed by the new lockfile.
+
+**Why:** between 16 and 30 December 2026 Dependabot opened 11 alerts (1 critical, 3 high, 7 moderate) on six
+packages. `npm audit` counted 13 entries, because it also counts the packages that depend on them.
+
+| Package | Was | Now | Comes from | Where it runs | How |
+|---|---|---|---|---|---|
+| `vite` (critical) | 8.3.5 | 8.3.7 | direct, for `vitest` | Tests only. The advisory needs a Vite dev server opened to the network; nothing here starts one | `package.json` |
+| `domutils` (2 high, 4 moderate) | 3.2.2 | 4.1.2 | `@react-email/render` → `html-to-text` → `htmlparser2` | Installed with the app, but the bundler drops it: no server or browser file contains it | New override under `htmlparser2`, `^4.1.2` |
+| `mysql2` (high) | 3.24.2 | 3.25.0 | the `prisma` CLI | Never opened: the database is Postgres | Override raised to `^3.25.0` |
+| `semver` | 7.8.5, 7.7.3, 6.3.1 | 7.8.6, 6.3.2 | `sharp`, `react-email`, lint | Tooling, and in the server output through `sharp`, which reads version ranges only from its own `package.json` | `npm update semver`, inside the range |
+| `minimatch` | 11.0.10 | 11.0.25 | 6.12's override | Lint and the `email` command | Override raised to `^11.0.25` |
+| `postcss-selector-parser` | 6.1.5 | 6.1.6 | `@tailwindcss/typography` | The build, on our own CSS | Override raised to `^6.1.6` |
+
+**Done 30 December 2026.** `package.json`, the lockfile and this file; no application code. Each is the lowest
+fixed version, but for `domutils` (below). `next`, `prisma`, `sharp` and `resend` didn't move, and no install
+script was added, so `allowScripts` is unchanged. `vite` brought `rolldown` 1.2.15 → 1.2.19 with it.
+
+- **`domutils` 4 is the one major.** No 3.x has the fix, `html-to-text` 10.0.1 is its latest and asks for
+  `htmlparser2` `^10.1.0`, and that asks for `domutils` `^3.2.2`. Version 4 is ES modules only and drops some
+  deprecated functions. `htmlparser2` calls one function of it, `getFeed`, which `html-to-text` never uses.
+  4.1.2 and not 4.1.0, because it also asks for a newer `dom-serializer`. It brings its own copies of
+  `domhandler`, `domelementtype`, `dom-serializer` and `entities`; the ones `html-to-text` uses are unchanged.
+- **`minimatch` 11.0.25 keeps 6.12's trap:** a lint rule that calls `minimatch(…)` directly crashes lint.
+
+**When to remove it.** `domutils`: when `html-to-text` moves to an `htmlparser2` that asks for 4.1 or later. The
+others: as 6.12 and 6.14 say.
+
+**Verified:** a clean `npm ci`, then `npm audit` at 0. Type-check, lint at `--max-warnings 0`,
+`prettier --check`, 3046 tests in 157 files, and `npm run build` with `ci.yml`'s values against a throwaway Postgres, so nothing
+read production. Before and after, byte-identical: `isPathIgnored` and `calculateConfigForFile` on all 1,214
+tracked paths, a probe file of deliberate faults linted as five paths (138 findings from 18 rules), the eight
+sample emails with the plain text `html-to-text` makes of them, and the CSS compiled from `app/globals.css`.
+`prisma validate`, `migrate deploy` on the throwaway database, and `migrate diff`: "No difference detected". The
+built app sent a complete sign-in email to a local stand-in for Resend.
+
+**Not checked:** `npm run email:dev`, as in 6.14. The Dependabot alerts close when this reaches `main`.
 
 ---
 
