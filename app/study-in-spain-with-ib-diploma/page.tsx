@@ -25,17 +25,6 @@ export const metadata: Metadata = {
   title: 'Study in Spain with IB Diploma | Official UNEDasiss Guide (2027)',
   description:
     'Official guide for IB students studying in Spain. IB grade conversion (5–14), UNEDasiss accreditation, subject weightings, and rules.',
-  keywords: [
-    'study in spain with ib diploma',
-    'ib diploma spain university admission',
-    'unedasiss ib requirements',
-    'ib to spain grade conversion',
-    'ib students spain selectividad',
-    'ib admission score spain 14 points',
-    'ib diploma spain 2027',
-    'unedasiss application ib',
-    'pce exams ib students'
-  ],
   openGraph: {
     title: 'Study in Spain with IB Diploma | Official UNEDasiss Guide (2027)',
     description:

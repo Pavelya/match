@@ -29,16 +29,6 @@ export const metadata: Metadata = {
   title: 'Study in France with IB Diploma | Guide (2027)',
   description:
     "Official guide for IB students applying to French universities: IB recognition, Parcoursup and the DAP, English-taught bachelor's, and fees (2027).",
-  keywords: [
-    'study in france with ib diploma',
-    'ib diploma france university admission',
-    'france ib recognition',
-    'english taught bachelor france ib',
-    'parcoursup ib diploma',
-    'ib students france requirements',
-    'grandes ecoles ib diploma',
-    'french university fees international students'
-  ],
   openGraph: {
     title: 'Study in France with IB Diploma | Guide (2027)',
     description:

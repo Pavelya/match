@@ -29,16 +29,6 @@ export const metadata: Metadata = {
   title: 'Study in Japan with IB Diploma | Guide (2027)',
   description:
     'Official guide for IB students applying to Japanese universities. MEXT recognition, EJU exam, English-taught programs, and application process (2027).',
-  keywords: [
-    'study in japan with ib diploma',
-    'ib diploma japan university admission',
-    'japan ib recognition',
-    'ib points japanese universities',
-    'japanese university entrance ib diploma',
-    'ib students japan requirements',
-    'eju exam ib students japan',
-    'english taught programs japan ib'
-  ],
   openGraph: {
     title: 'Study in Japan with IB Diploma | Guide (2027)',
     description:

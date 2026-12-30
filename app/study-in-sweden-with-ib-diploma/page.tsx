@@ -29,17 +29,6 @@ export const metadata: Metadata = {
   title: 'Study in Sweden with IB Diploma | Official Guide (2027)',
   description:
     'Official guide for IB students applying to Swedish universities. Recognition, merit rating, subject requirements, and application process via universityadmissions.se (2027).',
-  keywords: [
-    'study in sweden with ib diploma',
-    'ib diploma sweden university admission',
-    'sweden ib recognition',
-    'ib points swedish universities',
-    'swedish university entrance ib diploma',
-    'ib students sweden requirements',
-    'ib diploma sweden 2027',
-    'universityadmissions.se ib diploma',
-    'sweden ib merit rating'
-  ],
   openGraph: {
     title: 'Study in Sweden with IB Diploma | Official Guide (2027)',
     description:

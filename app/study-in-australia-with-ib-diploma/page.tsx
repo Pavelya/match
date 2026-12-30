@@ -26,14 +26,6 @@ export const metadata: Metadata = {
   title: 'Study in Australia with IB Diploma | Official IBAS–ATAR Guide (2027)',
   description:
     'Official guide for IB students studying in Australia. IB recognition, IBAS–ATAR conversion for 2027 entry, and admission rules.',
-  keywords: [
-    'study in australia with ib diploma',
-    'ib diploma australia university admission',
-    'ibas to atar conversion 2027',
-    'ib to atar conversion australia',
-    'ib students australia admission',
-    'australian university entry ib diploma'
-  ],
   openGraph: {
     title: 'Study in Australia with IB Diploma | Official IBAS–ATAR Guide (2027)',
     description:

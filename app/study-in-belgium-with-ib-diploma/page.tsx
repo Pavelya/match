@@ -24,16 +24,6 @@ export const metadata: Metadata = {
   title: 'Study in Belgium with IB Diploma | Official University Guide (2027)',
   description:
     'Official guide for IB students studying in Belgium. IB recognition in the Flemish and French Communities, entrance exams, and admission timelines (2027).',
-  keywords: [
-    'study in belgium with ib diploma',
-    'ib diploma belgium university admission',
-    'ib students belgium requirements',
-    'ib diploma belgian universities',
-    'ib admission belgium 2027',
-    'belgium ib equivalence naric',
-    'ib diploma flanders wallonia',
-    'belgian universities ib students'
-  ],
   openGraph: {
     title: 'Study in Belgium with IB Diploma | Official University Guide (2027)',
     description:

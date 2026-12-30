@@ -19,14 +19,6 @@ export const metadata: Metadata = {
   title: 'Frequently Asked Questions',
   description:
     'Find answers to common questions about IB Match - how it works, predicted grades, university matching, and more. Get help with your IB university search.',
-  keywords: [
-    'IB Match FAQ',
-    'IB diploma questions',
-    'university matching help',
-    'IB predicted grades',
-    'how does IB Match work',
-    'IB student support'
-  ],
   openGraph: {
     title: 'Frequently Asked Questions | IB Match',
     description:

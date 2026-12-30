@@ -30,18 +30,6 @@ export const metadata: Metadata = {
   title: 'Study in the USA with IB Diploma | Official Guide (2027)',
   description:
     'Official guide for IB students applying to US universities. Holistic admissions, college credit policies, Common App process, and application deadlines (2027).',
-  keywords: [
-    'study in usa with ib diploma',
-    'ib diploma us university admission',
-    'us university ib credit',
-    'ib diploma usa recognition',
-    'ib students usa requirements',
-    'ib diploma usa 2027',
-    'common app ib diploma',
-    'us college ib credit policy',
-    'ib higher level credit usa',
-    'holistic admissions ib diploma'
-  ],
   openGraph: {
     title: 'Study in the USA with IB Diploma | Official Guide (2027)',
     description:

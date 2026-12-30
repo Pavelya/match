@@ -23,18 +23,6 @@ export const metadata = {
   title: 'IB Diploma Admission Rules by Country (2027)',
   description:
     'Find how universities around the world evaluate the IB Diploma. Country-by-country guides to recognition, grade conversion, application systems, and entry requirements.',
-  keywords: [
-    'IB university requirements',
-    'IB diploma admission by country',
-    'IB recognition by country',
-    'IB diploma university admission',
-    'international baccalaureate requirements',
-    'IB points university',
-    'IB admission requirements by country',
-    'HL SL requirements university',
-    'IB 2027 requirements',
-    'IB grade conversion by country'
-  ],
   openGraph: {
     title: 'IB Diploma Admission Rules by Country (2027)',
     description:

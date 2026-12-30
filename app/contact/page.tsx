@@ -15,14 +15,6 @@ export const metadata: Metadata = {
   title: 'Contact Us',
   description:
     'Get in touch with the IB Match team. Submit a support request, report an issue, or provide feedback. We typically respond within 24-48 hours.',
-  keywords: [
-    'IB Match contact',
-    'IB Match support',
-    'help',
-    'report issue',
-    'feedback',
-    'contact form'
-  ],
   openGraph: {
     title: 'Contact Us | IB Match',
     description:

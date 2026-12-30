@@ -18,17 +18,10 @@ export const revalidate = 3600
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ibmatch.com'
 
 export const metadata: Metadata = {
-  title: 'Support Us - Help Keep IB Match Free',
+  // Names the site itself, so without the root layout's " | IB Match"
+  title: { absolute: 'Support Us - Help Keep IB Match Free' },
   description:
     'IB Match is an independent project that helps IB students find their perfect university match. It is free for students; your support helps pay for hosting, the database, search and email.',
-  keywords: [
-    'support IB Match',
-    'donate to IB Match',
-    'help IB students',
-    'education donation',
-    'IB university matching support',
-    'sponsor IB Match'
-  ],
   openGraph: {
     title: 'Support Us | IB Match',
     description:

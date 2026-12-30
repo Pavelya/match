@@ -25,16 +25,6 @@ export const metadata: Metadata = {
   title: 'Study in Italy with IB Diploma | Official CIMEA Guide (2027)',
   description:
     'Official guide for IB students studying in Italy. IB recognition, CIMEA verification, admission rules, and language requirements.',
-  keywords: [
-    'study in italy with ib diploma',
-    'ib diploma italy university admission',
-    'cimea ib recognition',
-    'ib diploma italy requirements',
-    'ib students italy admission',
-    'ib diploma italian universities',
-    'ib diploma italy 2027',
-    'cimea verification ib'
-  ],
   openGraph: {
     title: 'Study in Italy with IB Diploma | Official CIMEA Guide (2027)',
     description:

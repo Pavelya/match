@@ -69,24 +69,14 @@ const newsreaderLatinExt = localFont({
 const sharedMetadata = {
   title: {
     template: '%s | IB Match',
-    default: 'IB Match - Find Your Perfect University Program'
+    default: 'IB Match: university programs for IB Diploma students'
   },
   description:
     'Discover university programs that match your IB profile. Get personalized recommendations based on your subjects, grades, and preferences.',
-  keywords: [
-    'IB',
-    'International Baccalaureate',
-    'university matching',
-    'program finder',
-    'college admissions',
-    'university programs',
-    'IB diploma',
-    'higher education'
-  ],
   authors: [{ name: 'IB Match Team' }],
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ibmatch.com'),
   openGraph: {
-    title: 'IB Match - Find Your Perfect University Program',
+    title: 'IB Match: university programs for IB Diploma students',
     description:
       'Discover university programs that match your IB profile. Get personalized recommendations based on your subjects, grades, and preferences.',
     type: 'website',
@@ -95,7 +85,7 @@ const sharedMetadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'IB Match - Find Your Perfect University Program',
+    title: 'IB Match: university programs for IB Diploma students',
     description:
       'Discover university programs that match your IB profile. Get personalized recommendations.'
   },
@@ -125,7 +115,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: ogImage.src,
           width: ogImage.width,
           height: ogImage.height,
-          alt: 'IB Match - Find Your Perfect University Program'
+          alt: 'IB Match: university programs for IB Diploma students'
         }
       ]
     },

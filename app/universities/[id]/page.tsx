@@ -14,6 +14,7 @@ import { NewUniversityPage } from './NewUniversityPage'
 import { breadcrumbJsonLd, universityTrail } from '@/components/detail/trail'
 import { auth } from '@/lib/auth/config'
 import { showsNewUi } from '@/lib/new-ui'
+import { cutAtWord } from '@/lib/programs/description'
 import { serializeJsonLd } from '@/lib/utils'
 
 interface PageProps {
@@ -83,8 +84,9 @@ export async function generateMetadata({ params }: PageProps) {
     }
   }
 
-  const title = `${university.name} - IB Match`
-  const description = university.description.slice(0, 160)
+  // The root layout adds " | IB Match"
+  const title = university.name
+  const description = cutAtWord(university.description.replace(/\s+/g, ' ').trim(), 160)
 
   return {
     title,

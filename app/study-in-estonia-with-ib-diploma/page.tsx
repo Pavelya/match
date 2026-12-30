@@ -30,16 +30,6 @@ export const metadata: Metadata = {
   title: 'Study in Estonia with IB Diploma | Guide (2027)',
   description:
     'Official guide for IB students applying to Estonian universities. Recognition, admission via DreamApply, language requirements, and tuition fees (2027).',
-  keywords: [
-    'study in estonia with ib diploma',
-    'ib diploma estonia university admission',
-    'estonia ib recognition',
-    'ib diploma estonian universities',
-    'estonian university entrance ib diploma',
-    'ib students estonia requirements',
-    'dreamapply estonia ib diploma',
-    'estonia ib grade requirements'
-  ],
   openGraph: {
     title: 'Study in Estonia with IB Diploma | Guide (2027)',
     description:

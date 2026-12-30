@@ -29,16 +29,6 @@ export const metadata: Metadata = {
   title: 'Study in Czech Republic with IB Diploma | Guide (2027)',
   description:
     'Official guide for IB students applying to Czech universities. IB Diploma equals maturita since 2025, entrance exams, and admission process.',
-  keywords: [
-    'study in czech republic with ib diploma',
-    'ib diploma czech republic university admission',
-    'czech republic ib recognition',
-    'ib diploma maturita equivalence',
-    'czech university entrance exams ib',
-    'ib students czech republic requirements',
-    'study in czechia with ib diploma',
-    'charles university ib diploma'
-  ],
   openGraph: {
     title: 'Study in Czech Republic with IB Diploma | Guide (2027)',
     description:

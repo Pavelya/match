@@ -14,9 +14,14 @@ import { LegalPage, updatedOn } from '@/components/legal/LegalPage'
 // ISR - page fetches CMS content and is cached for 1 hour
 export const revalidate = 3600
 
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ibmatch.com'
+
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Learn how IB Match collects, uses, and protects your personal data.'
+  description: 'Learn how IB Match collects, uses, and protects your personal data.',
+  alternates: {
+    canonical: `${baseUrl}/privacy`
+  }
 }
 
 // Hardcoded fallback content
