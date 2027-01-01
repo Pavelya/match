@@ -4,6 +4,7 @@ import { SingaporeContent } from './SingaporeContent'
 import { CountryGuidePage } from '@/components/guide/CountryGuidePage'
 import { guide } from './guide'
 import { brand, legacyBrand } from '@/lib/brand/config'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { pageDates } from '@/lib/page-dates'
 import { serializeJsonLd } from '@/lib/utils'
@@ -23,7 +24,8 @@ export const metadata: Metadata = {
       'Learn how Singapore universities (NUS, NTU, SMU) recognize the IB Diploma. Admission rules, grade expectations, and MTL requirements for the 2027 intake.',
     type: 'website',
     url: `${baseUrl}/study-in-singapore-with-ib-diploma`,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
     card: 'summary_large_image'

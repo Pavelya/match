@@ -16,6 +16,7 @@ import { SavedProgramsClient } from './SavedProgramsClient'
 import { NewShortlist } from './NewShortlist'
 import { PageContainer, PageHeader } from '@/components/layout/PageContainer'
 import { Loader2 } from 'lucide-react'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.ibmatch.com'
@@ -32,7 +33,8 @@ const metadata = {
     description: 'View and manage your saved university programs.',
     type: 'website',
     url: `${baseUrl}/student/saved`,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
     card: 'summary',

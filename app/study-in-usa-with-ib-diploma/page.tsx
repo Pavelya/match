@@ -15,6 +15,7 @@
 import { Metadata } from 'next'
 import { USAContent } from './USAContent'
 import { CountryGuidePage } from '@/components/guide/CountryGuidePage'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { guide } from './guide'
 import { StudentFooter } from '@/components/layout/StudentFooter'
@@ -36,7 +37,8 @@ export const metadata: Metadata = {
       'Complete guide for IB Diploma students on university admission in the USA. Holistic admissions, credit policies, Common App, and application deadlines.',
     type: 'website',
     url: `${baseUrl}/study-in-usa-with-ib-diploma`,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
     card: 'summary_large_image',

@@ -4,6 +4,7 @@ import { MessageSquare, Mail } from 'lucide-react'
 import { PageContainer } from '@/components/layout/PageContainer'
 import { StudentFooter } from '@/components/layout/StudentFooter'
 import { ContactForm } from './_components/ContactForm'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { auth } from '@/lib/auth/config'
 import { prisma } from '@/lib/prisma'
 import { showsNewUi } from '@/lib/new-ui'
@@ -20,7 +21,8 @@ export const metadata: Metadata = {
     description:
       'Get in touch with the IB Match team. Submit a support request or provide feedback.',
     type: 'website',
-    url: `${baseUrl}/contact`
+    url: `${baseUrl}/contact`,
+    images: openGraphImages
   },
   alternates: {
     canonical: `${baseUrl}/contact`

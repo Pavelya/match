@@ -6,6 +6,7 @@ import { ProgramRequest } from './_components/ProgramRequest'
 import { DonationOptions } from './_components/DonationOptions'
 import { SupportCTA } from './_components/SupportCTA'
 import { StudentFooter } from '@/components/layout/StudentFooter'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { NewSupportUs } from './NewSupportUs'
 import { serializeJsonLd } from '@/lib/utils'
@@ -28,7 +29,8 @@ export const metadata: Metadata = {
       'Help us keep IB Match free for all students. Your donation helps pay for hosting, the database, search and email.',
     type: 'website',
     url: `${baseUrl}/support-us`,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
     card: 'summary_large_image',

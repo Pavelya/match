@@ -6,6 +6,7 @@
  * without dedicated guides yet.
  */
 
+import { openGraphImages } from '@/lib/brand/metadata'
 import { prisma } from '@/lib/prisma'
 import { getCachedFields, getCachedCountriesWithPrograms } from '@/lib/reference-data'
 import { StudentFooter } from '@/components/layout/StudentFooter'
@@ -29,7 +30,8 @@ export const metadata = {
       'Country-by-country catalog of IB Diploma recognition, grade conversion, and university admission rules, with IB requirements for 1,000+ programs.',
     type: 'website',
     url: `${baseUrl}/ib-university-requirements`,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
     card: 'summary_large_image',

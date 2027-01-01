@@ -164,9 +164,10 @@ that touches the release, and for that order it overrides groups 2 and 3 below.
 | Links to every university and program | 7.9 | 30 December 2026 | #256. Each country guide lists its country's universities, each row a link to its page, so a crawler reaches all 104 from the 23 guides, and every program from there. Read when a guide is built, then once a week: 23 small reads. The rows don't prefetch, or each one on screen would run four queries. Found 5.52 |
 | The advisories of late December | 6.15 | 30 December 2026 | `npm audit` 13 → 0, for Dependabot's 11 alerts on six packages: `vite` 8.3.7, `mysql2` 3.25.0, `minimatch` 11.0.25, `postcss-selector-parser` 6.1.6, `semver` 7.8.6 and 6.3.2, and a new override moving `domutils` to 4.1.2 under `htmlparser2`. Nothing they fix was reachable on the site. ESLint's decisions, every email and the compiled CSS are byte-identical |
 | Links that read the database before anyone opened them | 5.52 | 30 December 2026 | #259. The 14 links to a program or a university that still prefetched no longer do, and a test fails for a new one that would. Scrolled to the end, Explore ran 120 queries for pages nobody opened, Matches 90 and Toronto's page 240; now none. A click costs and takes what it did. About 3 KB a link, so it matters as visits grow |
+| A share image on every public page | 7.16 | 1 January 2027 | #260. Home, Explore, For schools, the requirements hub, the 23 guides and four more, 31 pages, had no picture when shared, since a page's own `openGraph` replaces the root layout's. Each now lists the 1200×630 image, and a program or university without a photo falls back to it. A test reads every page in the sitemap, so a new one can't miss it. No title, description, URL or structured data changed |
 
 **All done tasks:** 5.1–5.28 (5.15 decided: no change for now; 5.25 but for its step 6,
-which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 5.52, 6.1–6.10, 6.12–6.15, 7.1, 7.3, 7.7–7.10 and 7.13. Each section below records what
+which waits for the owner), 5.29–5.40 (5.37 but for the owner's part of steps 4 and 5), 5.42–5.47, 5.49, 5.50, 5.52, 6.1–6.10, 6.12–6.15, 7.1, 7.3, 7.7–7.10, 7.13 and 7.16. Each section below records what
 was done.
 
 ### 2. Can be done now — before release day and cleanup
@@ -202,7 +203,6 @@ published on release day (runbook steps 20 and 30).
 | 7.14 | Structured data | 7.12 | small | After 7.14, one change at a time |
 | 7.10 + 2 weeks | "Official" in the guides' titles | 7.11 | tiny | The owner decides the word. Apart from 7.10, so a change in the guides' clicks has one cause |
 | Nothing | Titles of the other sign-in pages | 7.15 | tiny | Three pages under `/auth` show Home's title. Not a gate |
-| Nothing | A share image on every public page | 7.16 | small | Before the first post of 7.5 Part D: a link to For schools or a guide shows no picture today |
 | An account with a month of posts | The social accounts on the site | 7.17 | tiny | `sameAs` can go with 7.12; footer links need a board first |
 | R.2 | `eslint-config-next` 16.4 | 6.11 | small to medium | Its React Compiler rules find 19 errors in 14 client components, some of which R.2 deletes; fix what is left |
 
@@ -328,7 +328,7 @@ Phase 7 — structural
 - [x] 7.13 Why Google reads program pages and leaves them out (from 7.3's exports) — 6 November 2026
 - [ ] 7.14 What a program page adds (from 7.13), after its board
 - [ ] 7.15 Titles of the other sign-in pages (from 7.10)
-- [ ] 7.16 A share image on every public page (from 7.5 Part D), before the first post
+- [x] 7.16 A share image on every public page (from 7.5 Part D) — 1 January 2027
 - [ ] 7.17 The social accounts on the site (from 7.5 Part D), once there is an account with a month of posts
 
 Owner tasks — not AI work
@@ -5166,8 +5166,8 @@ plan.`) means the first open row here whose "Who" is a session.
 | 4 | Done, 30 December 2026 (#255) | Session | `Do MAINT 7.10.` | Titles and descriptions of Home, program, university and Explore pages; `keywords` removed; the sign-in page out of the index | |
 | 5 | Done, 30 December 2026 (owner) | You | Nothing to paste | Approved the board "D4.12 Guide · universities", every recommendation: each guide lists its country's universities | |
 | 6 | Done, 30 December 2026 (#256) | Session | `Do MAINT 7.9.` | Builds the board: every university and program is reachable by links | |
-| 7 | **Next.** Plan written 30 December 2026 (7.5 Part D) | You, and a session | `Do MAINT 7.16.` It needs no approval | Links from other sites: schools and coordinators first. You approve the plan and do owner tasks 9 and 10; the session adds the share images. Runbook steps 52, 52a and 53 | Now, beside the others |
-| 8 | Open | Session | `/design D4.8 Program page · what it adds` | The change board for 7.14: what a program page says that the university's own page doesn't (`REBRANDING_tasks.md`, session 33) | Now |
+| 7 | **Yours now.** Plan written 30 December 2026 (7.5 Part D); share images done, 1 January 2027 (7.16, #260) | You | Nothing to paste | Links from other sites: schools and coordinators first. You approve the plan and do owner tasks 9 and 10. Runbook steps 52 and 53 | Now, beside the others |
+| 8 | **Next.** | Session | `/design D4.8 Program page · what it adds` | The change board for 7.14: what a program page says that the university's own page doesn't (`REBRANDING_tasks.md`, session 33) | Now |
 | 9 | Open | Session | `Do MAINT 7.14.` | Builds step 8's board | After step 8 |
 | 10 | Open | Session | `Do MAINT 7.12.` | Structured data says what the page says | After step 9 |
 | 11 | Open | Session | `Do MAINT 7.11.` | "Official" in 12 guide titles: your decision, then the change | From 14 January 2027: two weeks after steps 4 and 6, so a change in clicks has one cause |
@@ -6345,7 +6345,8 @@ recommendation.
   none. Fourteen faults put in one at a time were each caught by a test.
 - **CI builds the new design now.** `NEW_UI_FOR_EVERYONE` was not set in `ci.yml`, so its build prerendered the old
   design and would never have run this read. R.2 takes the line out with the switch.
-- **Left, after the deploy:** Verify's `curl` on three guides, then the owner's two counts at the end of January.
+- **Live, 30 December 2026:** all 23 guides list their universities, 104 in all, the number in the sitemap.
+- **Left:** the owner's two counts at the end of January.
 
 ---
 
@@ -6707,7 +6708,7 @@ a second page in search with Home's title. `app/robots.ts` already keeps crawler
 
 ---
 
-### 7.16 — A share image on every public page
+### 7.16 — A share image on every public page — **done**
 
 **Outcome:** A link to any public page shows a picture on LinkedIn, Reddit, WhatsApp and everywhere else.
 
@@ -6737,6 +6738,21 @@ hub, two guides, a program and a university. After deploy, LinkedIn's Post Inspe
 **Load:** none.
 
 **Session size:** Small.
+
+**Done 1 January 2027 (#260).**
+
+- **The entry** is `openGraphImages` in `lib/brand/metadata.ts`: the approved 1200×630 image, its size and an alt text. The
+  root layout and every page that sets its own `openGraph` list it. X shows the same picture, since Next fills its card
+  from `openGraph`. `shareImage(newUi)` stays for the root layout's structured data, until R.2.
+- **Explore's X card is the large one now,** as on every other page. The small card crops to a square, which would have cut the
+  words in the picture.
+- **The test** is `app/share-image.test.ts`. It reads each page in the sitemap with its layouts, as Next merges them. Six
+  faults put in one at a time (a guide, Home, Explore, both fallbacks, the root layout) were each caught, by page.
+- **Checked** on a production build against a local database: one `og:image` and one `twitter:image` on all 34 public
+  pages and on the programs and universities sampled. Against the live site, no other tag in those 34 heads changed but
+  Explore's card, nor did their structured data. Every static page is still static.
+- **Left, after the deploy:** LinkedIn's Post Inspector on For schools. The owner runs it, since it needs a LinkedIn
+  sign-in.
 
 ---
 

@@ -14,6 +14,7 @@
 import { Metadata } from 'next'
 import { CzechRepublicContent } from './CzechRepublicContent'
 import { CountryGuidePage } from '@/components/guide/CountryGuidePage'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { guide } from './guide'
 import { StudentFooter } from '@/components/layout/StudentFooter'
@@ -35,7 +36,8 @@ export const metadata: Metadata = {
       'Complete guide for IB Diploma holders on Czech university admission. IB equals maturita since 2025, entrance exams, documents, and how to apply.',
     type: 'website',
     url: `${baseUrl}/study-in-czech-republic-with-ib-diploma`,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
     card: 'summary_large_image',

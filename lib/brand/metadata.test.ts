@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { brandIcons, organizationLogo, shareImage } from './metadata'
+import { brandIcons, openGraphImages, organizationLogo, shareImage } from './metadata'
 
 // The logo files are the only SEO difference between the designs, so visitors without the preview
 // must keep exactly today's values until release day.
@@ -23,6 +23,19 @@ describe('brandIcons', () => {
       ],
       apple: { url: '/brand/apple-touch-icon.png', sizes: '180x180' }
     })
+  })
+})
+
+describe('openGraphImages', () => {
+  it('is the new image at its real size, with words for a reader who cannot see it', () => {
+    expect(openGraphImages).toEqual([
+      {
+        url: '/brand/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: expect.stringMatching(/^IB Match: /)
+      }
+    ])
   })
 })
 

@@ -5,7 +5,7 @@ import { CoordinatorFeatures } from './_components/CoordinatorFeatures'
 import { CoordinatorDashboard } from './_components/CoordinatorDashboard'
 import { CoordinatorCTA } from './_components/CoordinatorCTA'
 import { StudentFooter } from '@/components/layout/StudentFooter'
-import { organizationLogo } from '@/lib/brand/metadata'
+import { openGraphImages, organizationLogo } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { pageDates } from '@/lib/page-dates'
 import { NewForCoordinators } from './NewForCoordinators'
@@ -27,7 +27,8 @@ export const metadata: Metadata = {
     description:
       'Help your students navigate university admissions with confidence. IB Match provides IB-specific university matching that speaks their language.',
     type: 'website',
-    url: `${baseUrl}/for-coordinators`
+    url: `${baseUrl}/for-coordinators`,
+    images: openGraphImages
   },
   twitter: {
     card: 'summary_large_image',

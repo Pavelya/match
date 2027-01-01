@@ -810,7 +810,8 @@ Departures and findings:
   today's page, which stays unchanged; the new design names `logo-512.png`.
 - **Pages that set their own `openGraph` have no share image.** `/`, FAQs, How it works and all 23
   guides replace the root `openGraph` without `images`, so a link to the home page shows no picture
-  today, in either design. Fixing it changes their metadata, so it is a separate pull request.
+  today, in either design. Fixing it changes their metadata, so it is a separate pull request: done in
+  `MAINT_tasks.md` 7.16, 1 January 2027.
 - `components/layout/AdminHeader.tsx` is never rendered; it reads `legacyBrand` like the rest.
 
 ### 1.4 — Theme switching: System, Light, Dark

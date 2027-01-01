@@ -7,7 +7,7 @@ import { TechStack } from './_components/TechStack'
 import { NoAISection } from './_components/NoAISection'
 import { HowItWorksCTA } from './_components/HowItWorksCTA'
 import { StudentFooter } from '@/components/layout/StudentFooter'
-import { organizationLogo } from '@/lib/brand/metadata'
+import { openGraphImages, organizationLogo } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { pageDates } from '@/lib/page-dates'
 import { NewHowItWorks } from './NewHowItWorks'
@@ -31,7 +31,8 @@ export const metadata: Metadata = {
       'See how we match IB students with university programs. Fast search, transparent scoring, no AI black boxes.',
     type: 'website',
     url: `${baseUrl}/how-it-works`,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
     card: 'summary_large_image',

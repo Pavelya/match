@@ -12,6 +12,7 @@
 import { Metadata } from 'next'
 import { PortugalContent } from './PortugalContent'
 import { CountryGuidePage } from '@/components/guide/CountryGuidePage'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { guide } from './guide'
 import { StudentFooter } from '@/components/layout/StudentFooter'
@@ -33,7 +34,8 @@ export const metadata: Metadata = {
       'Complete guide for IB Diploma students on university admission in Portugal. DGE equivalency process, Concurso Especial for international students, and the binary higher education system.',
     type: 'website',
     url: `${baseUrl}/study-in-portugal-with-ib-diploma`,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
     card: 'summary_large_image',
