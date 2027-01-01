@@ -12,6 +12,7 @@ import { Metadata } from 'next'
 import { StudentFooter } from '@/components/layout/StudentFooter'
 import { SwitzerlandContent } from './SwitzerlandContent'
 import { CountryGuidePage } from '@/components/guide/CountryGuidePage'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { guide } from './guide'
 import { pageDates } from '@/lib/page-dates'
@@ -32,7 +33,8 @@ export const metadata: Metadata = {
       'Complete guide for IB Diploma students on university admission in Switzerland. Recognition, language rules, and application processes explained.',
     type: 'website',
     url: `${baseUrl}/study-in-switzerland-with-ib-diploma`,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
     card: 'summary_large_image',

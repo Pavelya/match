@@ -17,6 +17,7 @@ import { ProgramDetailClient } from './ProgramDetailClient'
 import { getProgram, type ProgramPageData } from './program'
 import { NewProgramPage } from './NewProgramPage'
 import { breadcrumbJsonLd, programTrail } from '@/components/detail/trail'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { serializeJsonLd } from '@/lib/utils'
 import { calculateMatch } from '@/lib/matching'
@@ -159,7 +160,7 @@ export async function generateMetadata({ params }: PageProps) {
               alt: program.university.name
             }
           ]
-        : undefined
+        : openGraphImages
     },
     twitter: {
       card: 'summary_large_image',

@@ -9,6 +9,7 @@
  */
 
 import { Suspense } from 'react'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { getCachedFields, getCachedCountriesWithPrograms } from '@/lib/reference-data'
 import { SearchClient } from './SearchClient'
 import { PageContainer, PageHeader } from '@/components/layout/PageContainer'
@@ -37,10 +38,11 @@ export const metadata = {
       'Search 1000+ university programs by IB points, country, and field of study. Find your perfect university match.',
     type: 'website',
     url: `${baseUrl}/programs/search`,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'Search IB Programs - Find Universities by IB Points',
     description:
       'Search 1000+ university programs by IB points, country, and field of study. Find your perfect university match.'

@@ -14,6 +14,7 @@
 import { Metadata } from 'next'
 import { SwedenContent } from './SwedenContent'
 import { CountryGuidePage } from '@/components/guide/CountryGuidePage'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { guide } from './guide'
 import { StudentFooter } from '@/components/layout/StudentFooter'
@@ -35,7 +36,8 @@ export const metadata: Metadata = {
       'Complete guide for IB Diploma students on university admission in Sweden. Merit rating, subject requirements, and application via universityadmissions.se.',
     type: 'website',
     url: `${baseUrl}/study-in-sweden-with-ib-diploma`,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
     card: 'summary_large_image',

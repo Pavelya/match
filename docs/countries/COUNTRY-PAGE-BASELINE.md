@@ -116,6 +116,7 @@ export const revalidate = 604800 // 7 days
 | `openGraph.type` | `'website'` |
 | `openGraph.url` | `${baseUrl}/study-in-{country-slug}-with-ib-diploma` |
 | `openGraph.siteName` | `'IB Match'` |
+| `openGraph.images` | `openGraphImages` from `@/lib/brand/metadata`. Left out, a shared link shows no picture |
 | `twitter.card` | `'summary_large_image'` |
 | `alternates.canonical` | Same as OG URL |
 | `robots` | `{ index: true, follow: true }` |

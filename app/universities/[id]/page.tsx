@@ -13,6 +13,7 @@ import { UniversityDetailClient } from './UniversityDetailClient'
 import { NewUniversityPage } from './NewUniversityPage'
 import { breadcrumbJsonLd, universityTrail } from '@/components/detail/trail'
 import { auth } from '@/lib/auth/config'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { cutAtWord } from '@/lib/programs/description'
 import { serializeJsonLd } from '@/lib/utils'
@@ -106,7 +107,7 @@ export async function generateMetadata({ params }: PageProps) {
               alt: university.name
             }
           ]
-        : undefined
+        : openGraphImages
     },
     twitter: {
       card: 'summary_large_image',

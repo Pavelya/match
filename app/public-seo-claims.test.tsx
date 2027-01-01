@@ -15,6 +15,7 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('@/lib/new-ui', () => ({ showsNewUi: vi.fn(async () => false) }))
 vi.mock('@/components/layout/StudentFooter', () => ({ StudentFooter: () => null }))
 vi.mock('@/lib/brand/metadata', () => ({
+  openGraphImages: [{ url: '/share.png' }],
   organizationLogo: () => ({ url: 'https://example.test/logo.png' })
 }))
 vi.mock('@/lib/legal-documents', () => ({ getPublishedDocument: vi.fn(async () => null) }))

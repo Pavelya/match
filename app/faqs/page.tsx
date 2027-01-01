@@ -4,6 +4,7 @@ import { HelpCircle, Mail } from 'lucide-react'
 import { PageContainer } from '@/components/layout/PageContainer'
 import { FAQAccordion } from './_components/FAQAccordion'
 import { StudentFooter } from '@/components/layout/StudentFooter'
+import { openGraphImages } from '@/lib/brand/metadata'
 import { getPublishedDocument } from '@/lib/legal-documents'
 import { pageDates } from '@/lib/page-dates'
 import { showsNewUi } from '@/lib/new-ui'
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
     description:
       'Find answers to common questions about IB Match - how it works, predicted grades, and university matching.',
     type: 'website',
-    url: `${baseUrl}/faqs`
+    url: `${baseUrl}/faqs`,
+    images: openGraphImages
   },
   alternates: {
     canonical: `${baseUrl}/faqs`

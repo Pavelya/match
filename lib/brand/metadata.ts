@@ -28,7 +28,22 @@ export function brandIcons(newUi: boolean): NonNullable<Metadata['icons']> {
   }
 }
 
-/** The Open Graph and X card image, with the size it is declared at */
+/**
+ * `openGraph.images` for every page without a picture of its own (MAINT 7.16). A page that sets
+ * `openGraph` replaces the root layout's whole object, the image included, so it lists this too.
+ * X takes the same picture. A plain value, so a static page stays static; it is the new design's
+ * image whichever design a request gets.
+ */
+export const openGraphImages = [
+  {
+    url: brand.ogImage.src,
+    width: brand.ogImage.width,
+    height: brand.ogImage.height,
+    alt: 'IB Match: see which universities your IB grades already open'
+  }
+]
+
+/** The page image in the root layout's JSON-LD, which follows the design */
 export function shareImage(newUi: boolean): { src: string; width: number; height: number } {
   return newUi ? brand.ogImage : legacyBrand.ogImage
 }

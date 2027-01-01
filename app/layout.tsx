@@ -7,7 +7,7 @@ import { CountryFlagPolyfill } from '@/components/shared/CountryFlagPolyfill'
 import { NewUiPreviewBar } from '@/components/shared/NewUiPreviewBar'
 import { PublicChrome } from '@/components/site/chrome'
 import { ToastProvider } from '@/components/providers/toast-provider'
-import { brandIcons, organizationLogo, shareImage } from '@/lib/brand/metadata'
+import { brandIcons, openGraphImages, organizationLogo, shareImage } from '@/lib/brand/metadata'
 import { newUiForEveryone, showsNewUi } from '@/lib/new-ui'
 import { seasonScript } from '@/lib/seasons/pick'
 import { seasonSchedule } from '@/lib/seasons/schedule'
@@ -65,7 +65,7 @@ const newsreaderLatinExt = localFont({
   ]
 })
 
-// One copy for both designs. generateMetadata() adds the logo files, which follow the design.
+// One copy for both designs. generateMetadata() adds the share image and the icons.
 const sharedMetadata = {
   title: {
     template: '%s | IB Match',
@@ -102,24 +102,16 @@ const sharedMetadata = {
   }
 } satisfies Metadata
 
-// The icons and the share image follow the design a request gets (rebranding 1.3)
+// The icons follow the design a request gets (rebranding 1.3)
 export async function generateMetadata(): Promise<Metadata> {
   const newUi = await showsNewUi()
-  const ogImage = shareImage(newUi)
   return {
     ...sharedMetadata,
     openGraph: {
       ...sharedMetadata.openGraph,
-      images: [
-        {
-          url: ogImage.src,
-          width: ogImage.width,
-          height: ogImage.height,
-          alt: 'IB Match: university programs for IB Diploma students'
-        }
-      ]
+      images: openGraphImages
     },
-    twitter: { ...sharedMetadata.twitter, images: [ogImage.src] },
+    twitter: { ...sharedMetadata.twitter, images: openGraphImages },
     icons: brandIcons(newUi)
   }
 }

@@ -5,7 +5,7 @@ import { HowItWorks } from './landing/students/_components/HowItWorks'
 import { TrustSection } from './landing/students/_components/TrustSection'
 import { CallToAction } from './landing/students/_components/CallToAction'
 import { StudentFooter } from '@/components/layout/StudentFooter'
-import { organizationLogo } from '@/lib/brand/metadata'
+import { openGraphImages, organizationLogo } from '@/lib/brand/metadata'
 import { showsNewUi } from '@/lib/new-ui'
 import { pageDates } from '@/lib/page-dates'
 import { NewHomePage } from './NewHomePage'
@@ -28,7 +28,8 @@ export const metadata: Metadata = {
       'Match your IB profile with universities worldwide. Started by a former IB student who wished this existed. 100% free for students.',
     type: 'website',
     url: baseUrl,
-    siteName: 'IB Match'
+    siteName: 'IB Match',
+    images: openGraphImages
   },
   twitter: {
     card: 'summary_large_image',
